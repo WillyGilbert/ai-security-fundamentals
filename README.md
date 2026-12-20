@@ -14,6 +14,14 @@ All facts were checked against primary sources on **19 December 2026**. AAIG and
 
 > This is an independent study aid. ISACA, IAPP, ISC2 and OWASP have not endorsed it and it has no affiliation with them. All quiz questions are original practice items, not real exam questions. The tools are learning aids, not legal advice.
 
+## Fork and attribution
+
+This public repository is a fork of [darrylmacleod/ai-security-fundamentals](https://github.com/darrylmacleod/ai-security-fundamentals). Credit to **Darryl MacLeod** for the original application, project structure, existing content, and AIGov data flow builder. The original `LICENSE` and `NOTICE` are retained.
+
+The HTML application has been modified in this fork to expand the ISC2 AI Security study course, glossary, and study experience. The added lessons, examples, and practice questions are original explanatory material contributed for this fork by **Willy Gilbert with AI assistance**, based on cited public sources; they are not official ISC2 content and are not copied verbatim from those sources. The additions are distributed under the repository's Apache License 2.0.
+
+The course maps to the [ISC2 AI Security Pilot Exam Outline](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/certifications/Certs/ai/EXAMS_AI_Security_Pilot_Exam_Outline.pdf) and links to public learning references, including [IBM AI governance](https://www.ibm.com/think/topics/ai-governance), [IBM AI security](https://www.ibm.com/think/topics/ai-security), [Google SAIF controls](https://saif.google/secure-ai-framework/controls), [Google SAIF for agents](https://saif.google/secure-ai-framework/focus-on-agents), and [Google's ML Crash Course](https://developers.google.com/machine-learning/crash-course).
+
 ---
 
 ## Quick start
@@ -30,7 +38,7 @@ Your progress is saved only in that browser, in local storage. To move it to ano
 | Area | Contents |
 |---|---|
 | **Dashboard** | Your progress, all six exam outlines with domain weights and subdomains, exam facts and exam-day tips |
-| **Learning modules** | 16 modules from AI foundations to deployment, each tagged by cert, with an "exam lens" box |
+| **Learning modules** | 16 shared modules filterable by certification, plus an English ISC2 AI study course covering all 197 detailed outline objectives across six domains and 41 subtopics. Each domain has expanded lessons that can be opened individually, a “study next unstudied objective” flow, original objective notes and examples, saved progress, and an in-app glossary with matching flashcards. External ISC2, IBM, and Google reading is optional |
 | **OWASP Agentic Top 10** | ASI01–ASI10 with scenarios, mitigations, LLM Top 10 mapping and a least-agency control checklist |
 | **OWASP LLM Top 10** | 2026 edition side by side with 2025 |
 | **Threats & controls** | Attack classes (NIST AI 100-2 E2025 taxonomy) with the matching controls |
@@ -41,10 +49,10 @@ Your progress is saved only in that browser, in local storage. To move it to ano
 | **Architecture diagrams** | An LLM app that retrieves documents and calls tools, and a multi-agent system. Both mark trust boundaries and number each threat point |
 | **Data flow builder** | The AIGov AI governance data flow builder. Draw an AI system's components, flows and zones (personal data, trust boundary, high-risk, human oversight), or start from a template. The Review tab flags gaps with citations to the EU AI Act, GDPR, ISO/IEC 42001 and 27001, NIST AI RMF, OWASP and Canadian privacy law. Saves, opens and exports (governance report, SVG, PNG, JSON). Desktop and tablet; on phones, use Open full screen |
 | **Interactive tools** | EU AI Act classifier, AI risk scenario builder (heat map plus a register with CSV export), and a checklist for new AI uses |
-| **Flashcards** | 133 glossary terms with spaced repetition (1, 3, 7, 14 and 30-day intervals) |
-| **Practice quiz & mock exams** | 254 scenario questions. Practice mode and exam mode, plus **timed mock exams for each cert, weighted by domain**, with a score per domain |
+| **Flashcards** | 231 glossary terms with spaced repetition (1, 3, 7, 14 and 30-day intervals) |
+| **Practice quiz & mock exams** | 280 original scenario questions. Practice mode and exam mode, plus **timed mock exams for each cert, weighted by domain**, with a score per domain; the ISC2 full mock contains 160 weighted items |
 | **Study plans & cheat sheets** | A six-week plan and a printable one-page cheat sheet for each cert |
-| **Glossary** | A searchable version of the 133 terms |
+| **Glossary** | A searchable version of the 231 terms |
 
 ### Frameworks covered
 
@@ -94,7 +102,7 @@ Your progress is saved only in that browser, in local storage. To move it to ano
 - **ISC2 AI Security** uses the Pilot Exam Outline effective 26 October 2026: 6 domains (10/17/19/18/19/17%), 160 items in 3 hours, linear. ISC2 will announce the name, pricing and launch after the pilot.
 - **AIGP domain weights** are approximate. They are derived from the question ranges in Body of Knowledge v2.1 (effective 2 February 2026).
 - **AAISM question count and timing** come from training-provider summaries, because ISACA's public pages don't state them. Confirm with ISACA, IAPP or ISC2 before booking.
-- **Mock exam length:** half-length mocks are fully weighted by domain for all six certs. Full-length mocks are shorter than the real exams because the bank is smaller: 78–88 questions for the ISACA and IAPP certs, and 134 of the 160 ISC2 items. The app says when a domain is short.
+- **Mock exam length:** half-length mocks are fully weighted by domain for all six certs. Full-length mocks for the ISACA and IAPP certifications remain shorter than their real exams because the question bank is smaller (78–88 items). The ISC2 mock contains 160 weighted items, matching the pilot format; the app reports when a domain is short.
 - **Regulatory dates change.** Check the "checked" date on each framework page against the linked source.
 
 ---
