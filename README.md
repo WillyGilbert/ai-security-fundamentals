@@ -39,7 +39,7 @@ Your progress is saved only in that browser, in local storage. To move it to ano
 | Area | Contents |
 |---|---|
 | **Dashboard** | Your progress, all seven exam outlines with domain weights and subdomains, exam facts and exam-day tips |
-| **Learning modules** | 16 shared modules filterable by certification, plus an English ISC2 AI study course covering all 197 detailed outline objectives across six domains and 41 subtopics. Each domain has expanded lessons that can be opened individually, a “study next unstudied objective” flow, original objective notes and examples, saved progress, and an in-app glossary with matching flashcards. External ISC2, IBM, and Google reading is optional |
+| **Learning modules** | 16 shared modules filterable by certification, plus an English ISC2 AI study course covering all 197 detailed outline objectives across six domains and 41 subtopics. Each domain has expanded lessons that can be opened individually, searchable lesson and objective content, a collapsible objective checklist, a “study next unstudied objective” flow, original objective notes and examples, saved progress, and an in-app glossary with matching flashcards. Optional ISC2, IBM, and Google reading and selected videos are linked near the lessons |
 | **OWASP Agentic Top 10** | ASI01–ASI10 with scenarios, mitigations, LLM Top 10 mapping and a least-agency control checklist |
 | **OWASP LLM Top 10** | 2026 edition side by side with 2025 |
 | **Threats & controls** | Attack classes (NIST AI 100-2 E2025 taxonomy) with the matching controls |
@@ -109,23 +109,9 @@ Your progress is saved only in that browser, in local storage. To move it to ano
 
 ---
 
-### Updating the data flow builder
+## Editing
 
-Edit `src/AIGov.html` and test it on its own. Then regenerate `07d-aigov.js`, which wraps the HTML as a JavaScript string, and rebuild. Any `</` in the HTML must be written as `<\/` inside the string, or the page breaks. The generator below does this:
-
-```bash
-python3 -c "import json;h=open('AIGov.html').read();t=open('07d-aigov.js').read();i=t.index('const AIGOV_HTML=');j=t.index(';\nfunction builder');open('07d-aigov.js','w').write(t[:i]+'const AIGOV_HTML='+json.dumps(h,ensure_ascii=False).replace('</','<\\/')+t[j:])"
-```
-
-### Updating MITRE ATLAS
-
-When MITRE publishes a new release, download `dist/v6/ATLAS-<version>.yaml` from [mitre-atlas/atlas-data](https://github.com/mitre-atlas/atlas-data). Then regenerate the data file and rebuild:
-
-```bash
-python3 -I atlas-gen.py ATLAS-<version>.yaml 03d-atlas-data.js
-```
-
-The script stops if MITRE changes the set of tactics. If that happens, update the tactic order at the top of `atlas-gen.py`.
+This fork currently ships as a single self-contained file: `ai-security-fundamentals.html`. The upstream source-part files, data-flow-builder source, and ATLAS generator described in older documentation are not included in this checkout, so there is no local build command. Make changes in the HTML file and test the affected view in a modern browser.
 
 ---
 
