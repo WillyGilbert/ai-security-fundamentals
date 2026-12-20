@@ -39,7 +39,7 @@ Your progress is saved only in that browser, in local storage. To move it to ano
 | Area | Contents |
 |---|---|
 | **Dashboard** | Your progress, all seven exam outlines with domain weights and subdomains, exam facts and exam-day tips |
-| **Learning modules** | 16 shared modules filterable by certification, plus an English ISC2 AI study course covering all 197 detailed outline objectives across six domains and 41 subtopics. Each domain has expanded lessons that can be opened individually, searchable lesson and objective content, a collapsible objective checklist, a “study next unstudied objective” flow, original objective notes and examples, saved progress, and an in-app glossary with matching flashcards. Optional ISC2, IBM, and Google reading and selected videos are linked near the lessons |
+| **Learning modules** | 16 shared modules filterable by certification, plus an English ISC2 AI study course covering all 197 detailed outline objectives across six domains and 41 subtopics. Each mapped objective expands into an explanation and applied example; the course checks that all objectives contain instructional content and gives learners a recall-before-reading mastery cue. Each domain also has searchable lessons and objectives, a “study next unstudied objective” flow, saved progress, and an in-app glossary with matching flashcards. Optional ISC2, IBM, and Google reading and selected videos are linked near the lessons |
 | **OWASP Agentic Top 10** | ASI01–ASI10 with scenarios, mitigations, LLM Top 10 mapping and a least-agency control checklist |
 | **OWASP LLM Top 10** | 2026 edition side by side with 2025 |
 | **Threats & controls** | Attack classes (NIST AI 100-2 E2025 taxonomy) with the matching controls |
