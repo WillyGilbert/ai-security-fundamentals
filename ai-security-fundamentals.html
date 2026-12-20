@@ -129,6 +129,7 @@ input[type=search]{min-width:260px;flex:1}
   .isc2-course .mod-list button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
   .isc2-course .mod-list button>span:last-child{min-width:0}
 }
+.isc2-domain-picker{display:none}
 @media (min-width:1200px){
   .isc2-course .study-lesson>.inner{display:block}
   .isc2-course .study-lesson .study-text{width:100%;max-width:none;margin:0}
@@ -206,6 +207,11 @@ mark{background:color-mix(in srgb,var(--warn) 40%,transparent);color:inherit;bor
   .mod-wrap{grid-template-columns:1fr}
   .mod-list{position:static;max-height:none;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
   .mod-list button{border:1px solid var(--line);flex:none;max-width:240px;scroll-snap-align:start}
+  .isc2-course .mod-list{display:none}
+  .isc2-domain-picker{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;position:sticky;top:calc(65px + env(safe-area-inset-top));z-index:30;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:var(--shadow)}
+  .isc2-domain-picker label{font-size:12px;font-weight:700;color:var(--muted)}
+  .isc2-domain-picker .domain-position{font-size:12px;color:var(--muted)}
+  .isc2-domain-picker select{grid-column:1/-1;width:100%;min-width:0;min-height:44px;font-weight:600}
 }
 @media (max-width:620px){ .g2,.g3,.g4{grid-template-columns:1fr} h1{font-size:24px} input[type=search]{min-width:0} .course-progress-row{align-items:flex-start;flex-direction:column;gap:4px} .course-progress-row .isc2-progress{width:100%} .study-actions{position:static} }
 @media print{
@@ -5104,10 +5110,15 @@ function isc2Course(el,requestedDomain){
     </div></details>
   </div>
   <div class="mod-wrap isc2-course" style="margin-top:16px">
+    <div class="isc2-domain-picker no-print">
+      <label for="isc2DomainSelect">Go to exam domain</label>
+      <span class="domain-position" aria-live="polite">Domain ${idx+1} of ${ISC2_STUDY_GUIDE.length}</span>
+      <select id="isc2DomainSelect">${ISC2_DOMAINS_EN.map((d,i)=>`<option value="${i+1}" ${i===idx?"selected":""}>${i+1}. ${esc(d.title.replace(/^Domain \d+ · /,""))} · ${ISC2_STUDY_GUIDE[i].weight}% exam weight</option>`).join("")}</select>
+    </div>
     <nav class="mod-list" aria-label="ISC2 exam domains">${ISC2_DOMAINS_EN.map((d,i)=>{
       const topics=allTopics.filter(topic=>topic.id.startsWith(`${i+1}.`));
       const count=topics.reduce((sum,topic)=>sum+topic.objectives.length,0);
-      return `<button data-domain="${i+1}" class="${i===idx?"on":""}"><span class="chk">${S.done[`isc2-domain-${i+1}`]?"✓":(i+1)+"."}</span><span>${esc(d.title)}<small class="muted domain-progress" style="display:block">${countStudied(topics)}/${count} objectives studied · ${ISC2_STUDY_GUIDE[i].weight}% exam weight</small></span></button>`;
+      return `<button data-domain="${i+1}" class="${i===idx?"on":""}" ${i===idx?'aria-current="step"':""}><span class="chk">${S.done[`isc2-domain-${i+1}`]?"✓":(i+1)+"."}</span><span>${esc(d.title)}<small class="muted domain-progress" style="display:block">${countStudied(topics)}/${count} objectives studied · ${ISC2_STUDY_GUIDE[i].weight}% exam weight</small></span></button>`;
     }).join("")}</nav>
     <article class="mod-body">
       <div class="card">
@@ -5168,6 +5179,7 @@ function isc2Course(el,requestedDomain){
     nextButton.disabled=!hasNext;
     nextButton.textContent=hasNext?"Study next unstudied objective":"All domain objectives studied";
   };
+  $("#isc2DomainSelect",el).addEventListener("change",event=>{location.hash=courseHref(event.target.value);});
   const checklist=$("#objectiveChecklist");
   const applyDomainSearch=()=>{
     const query=$("#domainStudySearch").value.trim().toLowerCase();
