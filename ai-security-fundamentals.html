@@ -244,7 +244,37 @@ mark{background:color-mix(in srgb,var(--warn) 40%,transparent);color:inherit;bor
   .isc2-domain-picker select{grid-column:1/-1;width:100%;min-width:0;min-height:44px;font-weight:600}
   .isc2-domain-picker select:focus-visible{outline:2px solid var(--course-domain-color);outline-offset:2px}
 }
-@media (max-width:620px){ .g2,.g3,.g4{grid-template-columns:1fr} h1{font-size:24px} input[type=search]{min-width:0} .course-progress-row{align-items:flex-start;flex-direction:column;gap:4px} .course-progress-row .isc2-progress{width:100%} .study-actions{position:static} }
+@media (max-width:620px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  h1{font-size:24px}
+  input[type=search]{min-width:0}
+  .course-progress-row{align-items:flex-start;flex-direction:column;gap:4px}
+  .course-progress-row .isc2-progress{width:100%}
+  .study-actions{position:static}
+  .isc2-course .mod-body>.card{padding:14px}
+  .isc2-course .mod-body>.card:first-child h2{font-size:20px;line-height:1.3}
+  .isc2-course .study-guide-card>.row{gap:8px}
+  .isc2-course .study-guide-card>.row>div:first-child{flex:1 0 100%}
+  .isc2-course .study-guide-card>.row>.spacer{display:none}
+  .isc2-course .study-guide-card>.row .btn{flex:1 1 120px;min-height:44px;padding:8px 10px;font-size:13px}
+  .isc2-course .study-lesson{margin:6px 0}
+  .isc2-course .study-lesson>summary{min-height:56px;padding:9px 10px;gap:8px}
+  .isc2-course .study-lesson .lesson-num{width:28px;height:28px}
+  .isc2-course .study-lesson .lesson-heading{font-size:14px;line-height:1.4}
+  .isc2-course .study-lesson[open]>summary{background:color-mix(in srgb,var(--course-domain-color) 7%,var(--card))}
+  .isc2-course .study-lesson>summary:focus-visible{outline:2px solid var(--course-domain-color);outline-offset:2px}
+  .isc2-course .study-lesson>.inner{padding:10px 12px 12px}
+  .isc2-course .study-text{font-size:15px;line-height:1.65}
+  .isc2-course .objective-topic{padding:12px}
+  .isc2-course .isc2-objective>summary{display:grid;grid-template-columns:18px 26px minmax(0,1fr);gap:6px;align-items:start;padding:10px}
+  .isc2-course .isc2-objective>summary::before{grid-column:1;grid-row:1}
+  .isc2-course .isc2-objective>summary .kbd{grid-column:2;grid-row:1}
+  .isc2-course .isc2-objective>summary .obj-title{grid-column:3;min-width:0}
+  .isc2-course .isc2-objective>summary .obj-state{grid-column:3;grid-row:2;white-space:normal}
+  .isc2-course .isc2-objective[open]>summary{background:color-mix(in srgb,var(--course-domain-color) 7%,var(--card))}
+  .isc2-course .isc2-objective .inner{padding:10px 12px 12px;line-height:1.6}
+  .isc2-course .isc2-objective .inner li{margin:8px 0}
+}
 @media print{
   .side,.topbar,.no-print,.btn{display:none!important}
   .app{display:block} main{max-width:none;padding:0}
