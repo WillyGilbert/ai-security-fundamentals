@@ -3707,6 +3707,26 @@ function study(el,[cert]){
   el.innerHTML=`<h1>Study plans and cheat sheets</h1>
   <div class="chips no-print" style="margin:12px 0">${CERT_KEYS.map(x=>`<a class="chip ${x===k?"on":""}" href="#/study/${x}" style="text-decoration:none">${TAG_LABEL[x]||x}</a>`).join("")}${k==="ISC2AI"?`<a class="chip" href="#/modules/ISC2AI/course/1" style="text-decoration:none">Start complete study course</a>`:""}<span class="spacer"></span><button class="btn" id="printSheet">🖨 Print cheat sheet</button></div>
   <div class="no-print">${prereqBox(k)}</div>
+  ${k==="ISC2AI"?`<div class="card no-print"><h2 style="margin-top:0">Evidence-based study method</h2>
+    <p class="small">Spend more time retrieving knowledge than rereading it. Use short, focused sessions, then revisit material after a delay; the schedule below is a practical guide, not a guarantee of exam performance.</p>
+    <div class="grid g2">
+      <div><h3>One 45-minute session</h3><ol class="small">
+        <li><b>5 min · Recall:</b> Without notes, write or say what you remember from the last session.</li>
+        <li><b>15 min · Learn:</b> Study one course subtopic and its worked scenario; note only what you could not recall.</li>
+        <li><b>10 min · Explain:</b> Close the lesson. Explain the core rule, the responsible owner, and the control boundary in your own words.</li>
+        <li><b>10 min · Practise:</b> Answer scenario questions without notes. Mix the current domain with earlier domains and justify why the strongest alternative is weaker.</li>
+        <li><b>5 min · Correct:</b> Record the missed clue, the rule that resolves it, and when you will retrieve it again.</li>
+      </ol></div>
+      <div><h3>Use spacing and confidence</h3><ul class="small">
+        <li>Review difficult ideas the next day, then about 3, 7 and 14 days later. The flashcards already schedule reviews at these intervals.</li>
+        <li>Before practice feedback appears, rate how sure you were. A confident error may indicate a misconception or a misread scenario; a correct guess still needs another retrieval.</li>
+        <li>After each weekly block, do a mixed quiz. At weeks 3 and 6, use a timed, weighted mock and review every missed or guessed item.</li>
+        <li>Do not treat a practice percentage as an ISC2 pass score. ISC2 has not published the pilot passing standard.</li>
+      </ul></div>
+    </div>
+    <div class="callout tip small"><b class="h">Scenario reasoning checklist</b>Identify the question's qualifier (FIRST, BEST, MOST), the actor who has authority, the asset and consequence at risk, and the trust boundary where a control must act. Prefer the option that addresses the cause and is enforceable outside the model. For incidents, contain the risk and preserve evidence before cleanup.</div>
+    <p class="small muted">Research background: <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener noreferrer">Roediger &amp; Karpicke (2006), testing effect</a> · <a href="https://doi.org/10.1037/0033-2909.132.3.354" target="_blank" rel="noopener noreferrer">Cepeda et al. (2006), distributed practice</a> · <a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener noreferrer">Dunlosky et al. (2013), effective learning techniques</a>.</p>
+  </div>`:""}
   <div class="card no-print"><h2 style="margin-top:0">Six-week plan: ${c.name}</h2><div class="tbl"><table><tr><th>When</th><th>Focus</th><th>Use in this app</th></tr>${PLANS[k].map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td class="small">${p[2]}</td></tr>`).join("")}</table></div>
   <p class="small muted">About 5–7 hours a week. Do the flashcards that are due each day (spaced repetition), and take a domain-weighted mock exam at the end of weeks 3 and 6.</p></div>
   <div class="card" id="sheet" style="margin-top:14px"><h2 style="margin-top:0">${c.name} cheat sheet</h2><div class="small muted">${c.full} · ${c.facts}</div>
@@ -3733,7 +3753,7 @@ TOPIC_DOMAIN.ISC2AI={foundations:0,governance:1,trust:1,risk:1,law:1,audit:1,dat
 MOCK_SPEC.AAIG={full:90,min:150,note:"ISACA has not published the AAIG question count or weights. This mock assumes 90 questions in 150 minutes (the beta exam time) with an even split across the three practice areas."};
 MOCK_SPEC.ISC2AI={full:160,min:180,note:"Pilot format: 160 items in 3 hours, linear. On the real pilot you cannot go back to a question."};
 PLANS.AAIG=[["Week 1","AI enterprise governance","governance, foundations, trust → NIST AI RMF GOVERN, ISO 42001 clauses 4–6"],["Week 2","Board oversight, risk appetite and regulation","risk, law → EU AI Act, OECD; risk scenario builder"],["Week 3","Data governance and AI architecture principles","data, architecture → AI Data Security, diagrams, ISO 42001 Annex A.7"],["Week 4","GenAI and agents from a governance view","genai, agentic → Singapore agentic framework, OWASP Agentic"],["Week 5","Enterprise integration, KPIs/KRIs and monitoring","deploy, lifecycle, supply, incident → intake checklist, case studies"],["Week 6","Mock exams and review","Two mocks; recheck ISACA's page for the published outline"]];
-PLANS.ISC2AI=[["Week 1","AI concepts and security fundamentals","foundations, threats → NIST AI 100-2, ATLAS"],["Week 2","Governance, ethics, risk and compliance","governance, risk, law, trust → NIST AI RMF, ISO 42001, EU AI Act"],["Week 3","Data, privacy and model security","data, supply → AI Data Security, model signing, CSA AICM"],["Week 4","Secure architecture, engineering and IAM","architecture, genai, agentic → diagrams, OWASP LLM and Agentic, SSDF for AI"],["Week 5","Secure operations and incident response","secops, incident → Cyber AI Profile; case studies (EchoLeak, Replit)"],["Week 6","Threat modeling, testing and red teaming; mocks","threats, lifecycle → MAESTRO; two mocks (linear, no going back)"]];
+PLANS.ISC2AI=[["Week 1","Domain 1: AI concepts and security fundamentals","Study one subtopic per session; start due flashcards; explain key terms and security boundaries from memory."],["Week 2","Domain 2: governance, ethics, risk and compliance","Interleave Domains 1–2; practise identifying the accountable actor, risk and best control in each scenario."],["Week 3","Domain 3: data, privacy and model security","Interleave Domains 1–3; take a timed half mock; correct mistakes and schedule retrievals for the missed rules."],["Week 4","Domain 4: secure architecture, engineering and IAM","Draw trust boundaries from memory; mix questions from Domains 1–4 and explain why tempting alternatives fail."],["Week 5","Domain 5: secure operations and incident response","Work through an incident scenario; retrieve the containment, evidence-preservation and recovery sequence; revisit due cards."],["Week 6","Domain 6: threats, testing and lifecycle management","Interleave all six domains; take a timed, weighted mock; review every missed or guessed item and revisit weak topics."]];
 CHEAT.AAIG=["AI governance exists to create value within the board's risk appetite, not to block AI.","Strategy first: every AI initiative traces to an enterprise objective and an accountable executive.","Define decision rights: who approves, who owns, who is consulted, who is informed.","The board oversees; management executes; risk and audit challenge and assure.","Principles only matter when they become policy, standards, controls and metrics.","Data governance (ownership, quality, lineage) is the foundation of trustworthy AI.","Architecture principles keep AI consistent, reusable and secure across the enterprise.","Report to the board with KPIs (value) and KRIs (risk) tied to appetite.","Integrate AI into existing governance (ERM, change, procurement), don't build silos.","Review and improve continually: governance reviews, lessons learned, updated policies."];
 CHEAT.ISC2AI=["Treat model inputs, retrieved content and tool outputs as untrusted; enforce security outside the model.","Least privilege and least agency: each agent and service gets its own identity and scoped, short-lived credentials.","Protect data, models and pipelines for CIA: classify data, encrypt, sign and verify models, gate releases.","Secure MLOps/LLMOps: provenance, signed artifacts, a registry with approvals, separated environments.","Guardrails help, but authorization and egress controls are what stop damage.","Log prompts, outputs, tool calls and versions; you can't investigate what you didn't record.","Incident response: contain first (disable, fall back), preserve evidence, eradicate, recover from known-good.","Threat-model with ATLAS, OWASP and MAESTRO; red-team before release and after material change.","Supply chain: verify sources, scan models, prefer safe formats, keep an AI-BOM.","Report findings with risk ratings and validate that mitigations actually work."];
 /* ============================================================
@@ -4986,6 +5006,7 @@ function isc2Course(el,requestedDomain){
       <progress id="overallProgressBar" class="isc2-progress" max="${totalObjectiveCount}" value="${overallStudied}" aria-label="Overall ISC2 objectives studied"></progress>
       <span class="small muted">${completed}/${ISC2_STUDY_GUIDE.length} domains complete</span>
     </div>
+    <div class="callout tip small no-print"><b class="h">Study by retrieval, not rereading</b>Before opening a lesson or explanation, try to recall the rule and apply it to a scenario. Use practice mode to rate confidence before feedback, then review missed and low-confidence answers. <a href="#/study/ISC2AI">Open the guided study method and six-week plan</a>.</div>
     <details class="course-info"><summary>Exam information and study sources</summary><div class="inner">
       <p class="small muted">Course material is original and independent; it is not an official ISC2 course.</p>
       <p class="small"><b>Outline and exam:</b> Pilot outline effective October 26, 2026 · 6 domains · 160 multiple-choice items · 3 hours · English.</p>
@@ -5458,7 +5479,7 @@ function quiz(el){
       <label>Certification focus<br><select id="qc" style="width:100%"><option value="">All</option>${[...CERT_KEYS,"OWASP"].map(k=>`<option value="${k}" ${p.cert===k?"selected":""}>${TAG_LABEL[k]||k}</option>`).join("")}</select></label>
       <label>Topic<br><select id="qt" style="width:100%"><option value="">All topics</option>${MODULES.filter(m=>QUIZ.some(q=>q.t===m.id)).map(m=>`<option value="${m.id}" ${p.topic===m.id?"selected":""}>${m.title}</option>`).join("")}</select></label>
       <label>Number of questions<br><select id="qn" style="width:100%"><option>10</option><option selected>20</option><option>40</option><option value="999">All available</option></select></label>
-      <label>Mode<br><select id="qm" style="width:100%"><option value="practice">Practice: explanation after each question</option><option value="exam">Exam: answers revealed at the end</option></select></label>
+      <label>Mode<br><select id="qm" style="width:100%"><option value="practice">Practice: rate confidence before feedback</option><option value="exam">Exam: answers revealed at the end</option></select></label>
     </div>
     <p class="small muted" id="qavail"></p>
     <button class="btn primary" id="qstart">Start quiz</button>
@@ -5483,13 +5504,18 @@ function quiz(el){
   $("#qstart").onclick=()=>{
     const n=+$("#qn").value, qs=shuffle(pool()).slice(0,n).map(q=>{const order=shuffle(q.o.map((_,i)=>i));return {...q,order};});
     const focus=[$("#qc").value||"All certs",$("#qt").value?TOPIC_NAMES[$("#qt").value]:"All topics"].join(" · ");
-    QZ.run={qs,i:0,ans:Array(qs.length).fill(null),mode:$("#qm").value,focus,finished:false};
+    const mode=$("#qm").value;
+    QZ.run={qs,i:0,ans:Array(qs.length).fill(null),confidence:mode==="practice"?Array(qs.length).fill(null):null,mode,focus,finished:false};
     route();
   };
 }
 function quizQuestion(el){
   const R=QZ.run, q=R.qs[R.i], answered=R.ans[R.i]!==null, practice=R.mode==="practice";
-  const reveal=practice&&answered;
+  const confidence=R.confidence||[];
+  const confidenceRated=confidence[R.i]!==null&&confidence[R.i]!==undefined;
+  const reveal=practice&&answered&&confidenceRated;
+  const canContinue=R.mock||(answered&&(!practice||confidenceRated));
+  const confidenceLabel=({low:"Low",medium:"Medium",high:"High"})[confidence[R.i]]||"";
   el.innerHTML=`
   <div class="row"><h1 style="margin:0">Question ${R.i+1} of ${R.qs.length}</h1><span class="spacer"></span>${R.mock?`<span class="pill-stage" id="qtimer" aria-live="off" style="font-variant-numeric:tabular-nums"></span><span class="small muted">${R.ans.filter(a=>a!==null).length} answered</span>`:""}<button class="btn no-print" id="qquit">${R.mock?"Submit exam":"End quiz"}</button></div>
   <div class="progress" style="margin:12px 0 18px"><i style="width:${100*(R.i)/R.qs.length}%"></i></div>
@@ -5499,15 +5525,17 @@ function quizQuestion(el){
     <div id="opts">${q.order.map((oi,k)=>{
       let cls="q-opt"; if(R.ans[R.i]===oi)cls+=" sel";
       if(reveal){ if(oi===q.a)cls+=" right"; else if(R.ans[R.i]===oi)cls+=" wrong"; }
-      return `<button class="${cls}" data-oi="${oi}" ${reveal?"disabled":""}><span class="lt">${"ABCD"[k]}</span>${esc(q.o[oi])}</button>`;}).join("")}</div>
-    ${reveal?`<div class="callout ${R.ans[R.i]===q.a?"good":"red"}"><b class="h">${R.ans[R.i]===q.a?"Correct":"Not quite"}</b>${esc(q.e)}</div>`:""}
+      return `<button class="${cls}" data-oi="${oi}" ${reveal||practice&&answered?"disabled":""}><span class="lt">${"ABCD"[k]}</span>${esc(q.o[oi])}</button>`;}).join("")}</div>
+    ${practice&&answered&&!confidenceRated?`<div class="callout tip small"><b class="h">Pause before feedback</b>Commit to your answer, then rate your confidence. Before selecting, identify the clue that decides the scenario and why the strongest alternative is weaker.<div class="row" role="group" aria-label="Rate your confidence"><button class="btn" type="button" data-confidence="low">Low · guessed</button><button class="btn" type="button" data-confidence="medium">Medium · partly sure</button><button class="btn" type="button" data-confidence="high">High · sure</button></div></div>`:""}
+    ${reveal?`<div class="callout ${R.ans[R.i]===q.a?"good":"red"}"><b class="h">${R.ans[R.i]===q.a?"Correct":"Not quite"} · ${confidenceLabel} confidence</b>${esc(q.e)}</div><p class="small"><b>Explain it to yourself:</b> State the scenario clue, the rule that determines the answer, and why the strongest alternative is weaker.</p>`:""}
   </div>
   <div class="row">
     <button class="btn" id="qprev" ${R.i===0?"disabled":""}>← Back</button><span class="spacer"></span>
     <span class="small muted">Keys: 1–4 to answer, Enter for next</span>
-    <button class="btn primary" id="qnext" ${answered||R.mock?"":"disabled"}>${R.i===R.qs.length-1?"Finish":"Next →"}</button>
+    <button class="btn primary" id="qnext" ${canContinue?"":"disabled"}>${R.i===R.qs.length-1?"Finish":"Next →"}</button>
   </div>`;
   $("#opts").onclick=e=>{const b=e.target.closest(".q-opt");if(!b||b.disabled)return;R.ans[R.i]=+b.dataset.oi;quizQuestion(el);};
+  $$("[data-confidence]",el).forEach(button=>button.onclick=()=>{R.confidence[R.i]=button.dataset.confidence;quizQuestion(el);});
   $("#qprev").onclick=()=>{R.i--;quizQuestion(el);};
   if(R.mock) tickTimer();
   $("#qnext").onclick=()=>{if(R.i<R.qs.length-1){R.i++;quizQuestion(el);}else finishQuiz(el);};
@@ -5542,6 +5570,10 @@ function finishQuiz(el,timeUp){
   const byTopic={};
   answeredIdx.forEach(i=>{const t=R.qs[i].t;byTopic[t]=byTopic[t]||[0,0];byTopic[t][1]++;if(R.ans[i]===R.qs[i].a)byTopic[t][0]++;});
   const pct=total?Math.round(100*score/total):0;
+  const confidence=R.confidence||[];
+  const confidentMisses=R.qs.filter((q,i)=>R.ans[i]!==null&&R.ans[i]!==q.a&&confidence[i]==="high").length;
+  const uncertainCorrect=R.qs.filter((q,i)=>R.ans[i]===q.a&&confidence[i]==="low").length;
+  const confidenceDebrief=R.mode==="practice"?`<div class="callout tip small"><b class="h">Confidence check</b>${confidentMisses?`${confidentMisses} high-confidence miss${confidentMisses===1?"":"es"}: revisit the underlying rule; this may be a misconception. `:""}${uncertainCorrect?`${uncertainCorrect} correct answer${uncertainCorrect===1?"":"s"} with low confidence: retrieve these again after a delay. `:""}${!confidentMisses&&!uncertainCorrect?"No high-confidence misses or low-confidence correct answers this time; keep using spaced review.":""}</div>`:"";
   el.innerHTML=`
   <h1>Results</h1>
   <div class="grid g3">
@@ -5551,17 +5583,19 @@ function finishQuiz(el,timeUp){
     </div>
   </div>
   ${domHtml}
-  <p class="small muted">${({AAISM:1,AAIR:1,AAIA:1}[R.mock&&R.mock.cert]?"ISACA scales scores from 200 to 800 with 450 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AIGP"?"IAPP scales AIGP scores from 100 to 500 with 300 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AAIG"?"ISACA has not yet published AAIG scoring.":R.mock&&R.mock.cert==="ISC2AI"?"ISC2 has not published scoring for the pilot exam.":R.mock&&R.mock.cert==="SECAI"?"CompTIA scales SecAI+ scores from 100 to 900 with 600 to pass, which does not map to a fixed percentage.":"Certification exams use scaled scores that do not map to a fixed percentage.")} Aim for 75% or more here before you book.</p>
+  ${confidenceDebrief}
+  <p class="small muted">${({AAISM:1,AAIR:1,AAIA:1}[R.mock&&R.mock.cert]?"ISACA scales scores from 200 to 800 with 450 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AIGP"?"IAPP scales AIGP scores from 100 to 500 with 300 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AAIG"?"ISACA has not yet published AAIG scoring.":R.mock&&R.mock.cert==="ISC2AI"?"ISC2 has not published scoring for the pilot exam.":R.mock&&R.mock.cert==="SECAI"?"CompTIA scales SecAI+ scores from 100 to 900 with 600 to pass, which does not map to a fixed percentage.":"Certification exams use scaled scores that do not map to a fixed percentage.")} Use 75% or more as a study target, not a pass prediction.</p>
   <div class="row no-print"><button class="btn primary" id="qagain">New quiz</button><button class="btn" id="qwrong">Retry missed questions</button></div>
   <h2>Review</h2>
   ${R.qs.map((q,i)=>{const a=R.ans[i];const ok=a===q.a;return `<details ${a!==null&&!ok?"open":""}><summary>${a===null?"○":ok?"✅":"❌"} ${esc(q.q)}</summary><div class="inner">
     ${a!==null&&!ok?`<p class="small"><b>Your answer:</b> ${esc(q.o[a])}</p>`:""}
+    ${R.mode==="practice"&&confidence[i]?`<p class="small"><b>Your confidence:</b> ${({low:"Low",medium:"Medium",high:"High"})[confidence[i]]}</p>`:""}
     <p class="small"><b>Correct answer:</b> ${esc(q.o[q.a])}</p>
-    <div class="callout small">${esc(q.e)}</div></div></details>`;}).join("")}`;
+    <div class="callout small">${esc(q.e)}</div>${a!==null&&!ok?`<p class="small"><b>Reflect:</b> Which scenario clue did you miss? Write the rule that would make you choose differently next time.</p>`:""}</div></details>`;}).join("")}`;
   $("#qagain").onclick=()=>{QZ.run=null;route();};
   const missed=R.qs.filter((q,i)=>R.ans[i]!==q.a);
   $("#qwrong").disabled=!missed.length;
-  $("#qwrong").onclick=()=>{QZ.run={qs:shuffle(missed).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))})),i:0,ans:Array(missed.length).fill(null),mode:R.mock?"practice":R.mode,focus:"Retry missed",finished:false};route();};
+  $("#qwrong").onclick=()=>{const mode=R.mock?"practice":R.mode;QZ.run={qs:shuffle(missed).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))})),i:0,ans:Array(missed.length).fill(null),confidence:mode==="practice"?Array(missed.length).fill(null):null,mode,focus:"Retry missed",finished:false};route();};
 }
 
 /* ============================================================
