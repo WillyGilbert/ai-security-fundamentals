@@ -808,7 +808,7 @@ const CERTS = {
       {n:"2. AI Risk Management",w:31,subs:["AI risk assessment, thresholds and treatment","AI threat and vulnerability management","AI vendor and supply chain management"]},
       {n:"3. AI Technologies and Controls",w:38,subs:["AI security architecture and design","AI life cycle (model selection, training and validation)","Data management controls","Privacy, ethical, trust and safety controls","Security controls and monitoring"]}
     ]},
-  AAIR:{facts:"90 questions (ISACA outline); scaled 200–800, pass 450. Eligibility: one of CISA, CISM, CRISC, CGEIT, CDPSE, CISSP, CIA, CPA and other listed designations.",
+  AAIR:{facts:"90 questions (ISACA outline); scaled 200–800, pass 450. Eligibility: active CRISC, or another designation on ISACA's list (CISA, CISM, CGEIT, CDPSE, CISSP, CGRC, CIA, CPA and others).",
     name:"ISACA AAIR", full:"Advanced in AI Risk", color:"var(--aair)",
     who:"Risk professionals (CRISC-style) who bring AI into enterprise risk management.",
     mindset:"Think like a risk practitioner: tie every AI risk to business objectives, risk appetite and an accountable owner. Assess before you treat; report in business terms.",
@@ -3533,6 +3533,7 @@ function study(el,[cert]){
   const k=CERT_KEYS.includes(cert)?cert:"AAISM", c=CERTS[k];
   el.innerHTML=`<h1>Study plans and cheat sheets</h1>
   <div class="chips no-print" style="margin:12px 0">${CERT_KEYS.map(x=>`<a class="chip ${x===k?"on":""}" href="#/study/${x}" style="text-decoration:none">${TAG_LABEL[x]||x}</a>`).join("")}<span class="spacer"></span><button class="btn" id="printSheet">🖨 Print cheat sheet</button></div>
+  <div class="no-print">${prereqBox(k)}</div>
   <div class="card no-print"><h2 style="margin-top:0">Six-week plan: ${c.name}</h2><div class="tbl"><table><tr><th>When</th><th>Focus</th><th>Use in this app</th></tr>${PLANS[k].map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td class="small">${p[2]}</td></tr>`).join("")}</table></div>
   <p class="small muted">About 5–7 hours a week. Do the flashcards that are due each day (spaced repetition), and take a domain-weighted mock exam at the end of weeks 3 and 6.</p></div>
   <div class="card" id="sheet" style="margin-top:14px"><h2 style="margin-top:0">${c.name} cheat sheet</h2><div class="small muted">${c.full} · ${c.facts}</div>
@@ -4093,6 +4094,35 @@ MOCK_SPEC.SECAI={full:60,min:60,note:"Real exam: up to 60 questions, including p
 PLANS.SECAI=[["Week 1","Basic AI concepts for security","foundations, lifecycle → AI types, prompt engineering, RAG; NIST AI 100-2"],["Week 2","Threat modeling and attacks on AI","threats, genai → OWASP LLM Top 10, MITRE ATLAS matrix, MIT AI Risk Repository"],["Week 3","Controls: guardrails, gateways, access and data security","architecture, data, agentic → diagrams; scenario drills"],["Week 4","Monitoring, auditing and attack evidence","audit, incident, supply → case studies; compensating controls"],["Week 5","AI-assisted security and AI-enhanced attacks","secops → MCP, AI in the SOC and CI/CD; deepfake and phishing cases"],["Week 6","Governance, risk and compliance; mocks","governance, risk, law → EU AI Act, NIST AI RMF, ISO 42001; two 60-minute mocks"]];
 CHEAT.SECAI=["Scenario questions: match the control to the evidence. Volume and cost spikes point to rate and token limits; systematic queries point to extraction.","Prompt injection and jailbreaks: guardrails and filters help, but least privilege and output handling stop the damage.","Gateway controls: prompt filtering, rate limits, token limits and restricted endpoints.","Data security: encrypt in transit, at rest and in use (confidential computing); mask, redact and minimize before data reaches a model.","RAG: carry document permissions into retrieval, or the assistant bypasses access control.","Model theft and inversion: limit output detail and query rates, and monitor query patterns.","Poisoning: validate and track the provenance of training data, and keep a known-good model to roll back to.","Use AI tools for security with a human in the loop: approved tools, verified findings, normal change management.","AI-enhanced attacks: deepfakes and fluent phishing defeat visual cues; verify requests out of band.","GRC: AI Center of Excellence, clear roles, an acceptable-use policy to curb shadow AI, and data sovereignty."];
 /* ============================================================
+   EXAM PREREQUISITES (checked 20 Dec 2026 on each issuer's "get certified" page)
+   gate:true = you can't sit or be certified without meeting it.
+   ============================================================ */
+const PREREQ={
+ AAISM:{gate:true,short:"Requires an active CISM or CISSP",
+  text:"ISACA opens the AAISM exam only to holders of an active CISM or CISSP, and you must still hold one when you apply for certification (within five years of passing). If you hold neither, AAISM isn't open to you yet: consider CISM first, or a cert with no prerequisite such as AIGP or SecAI+.",
+  src:"https://www.isaca.org/credentialing/aaism/get-aaism-certified"},
+ AAIR:{gate:true,short:"Requires an active CRISC or another qualifying designation",
+  text:"AAIR is open to holders of an active CRISC or another designation on ISACA's list: CISA, CISM, CGEIT, CDPSE, CISSP, CGRC, CIA, CRMA, CRMP, PMI-RMP, CERP, CRCM, CGMA and several CPA and chartered accountant designations. You need it active when you apply for certification, too.",
+  src:"https://www.isaca.org/credentialing/aair"},
+ AAIA:{gate:true,short:"Requires an active CISA or a qualifying audit or accounting designation",
+  text:"AAIA is open to holders of an active CISA. Holders of CIA, US, Canadian, Australian, Japanese or Hong Kong CPA, ACCA, ICAEW ACA or FCA, CA ANZ and similar listed designations also qualify if they work in an IT audit or IT advisory role.",
+  src:"https://www.isaca.org/credentialing/aaia/get-aaia-certified"},
+ AAIG:{gate:true,short:"Requires an active CGEIT or six years of governance experience",
+  text:"You need an active CGEIT, or six years in an advisory or oversight role supporting enterprise IT governance, two of them defining, establishing and managing an IT governance framework. Listed certifications can waive up to one year.",
+  src:"https://www.isaca.org/credentialing/aaig"},
+ ISC2AI:{gate:true,short:"Requires four years of cybersecurity or AI experience (or a listed ISC2 cert)",
+  text:"Pilot rules: four years of paid experience in cybersecurity or AI, including two in cybersecurity and one in two or more outline domains. An active CISSP, ISSAP, ISSEP, ISSMP, CCSP or CSSLP meets the requirement, and a relevant degree can count for one year. Final rules will be confirmed at launch.",
+  src:"https://www.isc2.org/new-ai-certification"},
+ AIGP:{gate:false,short:"No prerequisite",
+  text:"IAPP's AIGP page lists no experience, training or certification requirement to book the exam. Confirm in the current candidate handbook before booking.",
+  src:"https://iapp.org/certify/aigp"},
+ SECAI:{gate:false,short:"No prerequisite (experience recommended)",
+  text:"CompTIA sets no prerequisite. It recommends 3–4 years in IT and at least 2 years of hands-on cybersecurity, with Security+, CySA+, PenTest+ or equivalent.",
+  src:"https://www.comptia.org/en-us/certifications/secai/"}
+};
+function prereqBox(k){const p=PREREQ[k];if(!p)return "";
+  return `<div class="callout ${p.gate?"red":"good"}" role="note"><b class="h">${p.gate?"⚠ Check eligibility before you start: ":"✓ "}${esc(p.short)}</b>${esc(p.text)} <a href="${p.src}" target="_blank" rel="noopener noreferrer">Issuer's page ↗</a></div>`;}
+/* ============================================================
    APP
    ============================================================ */
 const $ = (s,el=document)=>el.querySelector(s);
@@ -4165,6 +4195,7 @@ function home(el){
       <div class="row"><h3 style="margin:0;color:${c.color}">${c.name}</h3><span class="spacer"></span>${c.status?`<span class="pill-stage">${c.status}</span>`:""}${tag(k)}</div>
       <div class="muted small" style="margin:2px 0 10px">${c.full}</div>
       <p class="small">${c.who}</p>
+      ${PREREQ[k]?`<p class="small" style="color:var(${PREREQ[k].gate?"--bad":"--good"})"><b>${PREREQ[k].gate?"⚠":"✓"}</b> ${esc(PREREQ[k].short)}</p>`:""}
       <p class="small muted"><b>Exam:</b> ${c.facts}</p>
       ${c.domains.map(d=>`<div class="dom"><span>${d.n}</span><span>${c.weightsUnpublished?"weight not yet published":(k==="AIGP"?"≈":"")+d.w+"%"}${d.q?` · ${d.q}`:""}</span></div><div class="bar"><i style="width:${c.weightsUnpublished?0:d.w*2.2}%;background:${c.color}"></i></div>`).join("")}
       <details><summary>Subdomains and exam mindset</summary><div class="inner">
@@ -4520,7 +4551,7 @@ function quiz(el){
     const size=v==="q30"?30:Math.round(sp.full*(+v)); const m=buildMock(cert,size);
     const n=m.qs.length, mins=Math.max(5,Math.round(sp.min*n/sp.full)); return {cert,size,m,n,mins,sp};};
   const mupd=()=>{const p=mockPlan(); const doms=CERTS[p.cert].domains;
-    $("#mavail").innerHTML=`${p.sp.note?`<span style="color:var(--warn)">${p.sp.note}</span><br>`:""}${p.sp.note&&p.cert==="AAIG"?"Assumed exam":"Real exam"}: ${p.sp.full} questions in ${p.sp.min} minutes. This mock: <b>${p.n} questions, ${p.mins} minutes</b> (same pace). Target by domain: ${doms.map((d,i)=>`D${i+1} ${p.m.target[i]}`).join(" · ")}.${p.m.short?` <span style="color:var(--warn)">The bank is ${p.m.short} short of the target in some domains (available: ${p.m.avail.map((a,i)=>`D${i+1} ${a}`).join(", ")}), so those domains are slightly under-weighted.</span>`:""}`;};
+    $("#mavail").innerHTML=`${PREREQ[p.cert]&&PREREQ[p.cert].gate?`<span style="color:var(--bad)">⚠ ${esc(PREREQ[p.cert].short)}. <a href="#/study/${p.cert}">Details</a></span><br>`:""}${p.sp.note?`<span style="color:var(--warn)">${p.sp.note}</span><br>`:""}${p.sp.note&&p.cert==="AAIG"?"Assumed exam":"Real exam"}: ${p.sp.full} questions in ${p.sp.min} minutes. This mock: <b>${p.n} questions, ${p.mins} minutes</b> (same pace). Target by domain: ${doms.map((d,i)=>`D${i+1} ${p.m.target[i]}`).join(" · ")}.${p.m.short?` <span style="color:var(--warn)">The bank is ${p.m.short} short of the target in some domains (available: ${p.m.avail.map((a,i)=>`D${i+1} ${a}`).join(", ")}), so those domains are slightly under-weighted.</span>`:""}`;};
   ["mc","ms"].forEach(id=>$("#"+id).onchange=mupd); mupd();
   $("#mstart").onclick=()=>{
     const p=mockPlan(), qs=p.m.qs.map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))}));
