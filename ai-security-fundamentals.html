@@ -11,6 +11,7 @@
   --text:#e6eaf3; --muted:#9aa6bf; --faint:#6f7b95;
   --accent:#5aa9ff; --accent2:#7c8cff; --good:#3ecf8e; --bad:#ff6b6b; --warn:#ffb84d;
   --aaism:#2ec4b6; --aair:#f4a259; --aaia:#b388ff; --aigp:#4f9dff; --aaig:#e9c46a; --isc2:#06d6a0; --secai:#f77f00; --owasp:#ff6b81; --all:#8fa3c7;
+  --domain-1:var(--accent); --domain-2:var(--aaig); --domain-3:var(--aaism); --domain-4:var(--aaia); --domain-5:var(--aair); --domain-6:var(--owasp);
   --radius:12px; --shadow:0 6px 24px rgba(0,0,0,.25);
   --font: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -126,9 +127,37 @@ input[type=search]{min-width:260px;flex:1}
   .isc2-course{display:block}
   .isc2-course .mod-list{position:sticky;top:8px;z-index:8;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;max-height:none;overflow:visible;margin:0 0 16px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
   .isc2-course .mod-list button{min-width:0;max-width:none;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-  .isc2-course .mod-list button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .isc2-course .mod-list button[data-domain="1"]{--domain-color:var(--domain-1)}
+  .isc2-course .mod-list button[data-domain="2"]{--domain-color:var(--domain-2)}
+  .isc2-course .mod-list button[data-domain="3"]{--domain-color:var(--domain-3)}
+  .isc2-course .mod-list button[data-domain="4"]{--domain-color:var(--domain-4)}
+  .isc2-course .mod-list button[data-domain="5"]{--domain-color:var(--domain-5)}
+  .isc2-course .mod-list button[data-domain="6"]{--domain-color:var(--domain-6)}
+  .isc2-course .mod-list button[data-domain]{border-left:4px solid var(--domain-color)}
+  .isc2-course .mod-list button.on{border-color:var(--domain-color);border-left-width:4px;background:color-mix(in srgb,var(--domain-color) 12%,var(--card));box-shadow:inset 0 0 0 1px var(--domain-color)}
   .isc2-course .mod-list button>span:last-child{min-width:0}
 }
+  .isc2-course{--course-domain-color:var(--domain-1);--course-domain-title:color-mix(in srgb,var(--course-domain-color) 80%,var(--text))}
+  .isc2-course[data-domain="2"]{--course-domain-color:var(--domain-2)}
+  .isc2-course[data-domain="3"]{--course-domain-color:var(--domain-3)}
+  .isc2-course[data-domain="4"]{--course-domain-color:var(--domain-4)}
+  .isc2-course[data-domain="5"]{--course-domain-color:var(--domain-5)}
+  .isc2-course[data-domain="6"]{--course-domain-color:var(--domain-6)}
+  .isc2-course .mod-body> .card:first-child{border-top:3px solid var(--course-domain-color)}
+  .isc2-course .mod-body> .card:first-child h2,
+  .isc2-course .study-guide-card h3,
+  .isc2-course .objective-topic h3{color:var(--course-domain-title)}
+  .isc2-course .isc2-progress{accent-color:var(--course-domain-color)}
+  .isc2-course .study-guide-card{border-top:3px solid color-mix(in srgb,var(--course-domain-color) 65%,var(--line))}
+  .isc2-course .study-lesson{border-left:3px solid color-mix(in srgb,var(--course-domain-color) 55%,var(--line))}
+  .isc2-course .study-lesson[open]{border-left-color:var(--course-domain-color)}
+  .isc2-course .study-lesson .lesson-num{background:color-mix(in srgb,var(--course-domain-color) 16%,var(--card2));border:1px solid color-mix(in srgb,var(--course-domain-color) 45%,var(--line));color:var(--course-domain-title)}
+  .isc2-course .study-lesson .lesson-heading{color:var(--course-domain-title)}
+  .isc2-course .study-lesson[open]>summary::before{color:var(--course-domain-color)}
+  .isc2-course .objective-checklist>summary{border-left:4px solid var(--course-domain-color)}
+  .isc2-course .objective-topic{border-left:3px solid color-mix(in srgb,var(--course-domain-color) 55%,var(--line))}
+  .isc2-course .isc2-objective summary{border-left:3px solid color-mix(in srgb,var(--course-domain-color) 35%,var(--line))}
+  .isc2-course .isc2-objective summary:focus-visible{outline:2px solid var(--course-domain-color);outline-offset:2px}
 .isc2-domain-picker{display:none}
 @media (min-width:1200px){
   .isc2-course .study-lesson>.inner{display:block}
@@ -208,10 +237,12 @@ mark{background:color-mix(in srgb,var(--warn) 40%,transparent);color:inherit;bor
   .mod-list{position:static;max-height:none;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
   .mod-list button{border:1px solid var(--line);flex:none;max-width:240px;scroll-snap-align:start}
   .isc2-course .mod-list{display:none}
-  .isc2-domain-picker{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;position:sticky;top:calc(65px + env(safe-area-inset-top));z-index:30;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:var(--shadow)}
+  .isc2-domain-picker{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;position:sticky;top:calc(65px + env(safe-area-inset-top));z-index:30;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--course-domain-color);border-radius:12px;background:var(--bg);box-shadow:var(--shadow)}
   .isc2-domain-picker label{font-size:12px;font-weight:700;color:var(--muted)}
   .isc2-domain-picker .domain-position{font-size:12px;color:var(--muted)}
+  .isc2-domain-picker .domain-position::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--course-domain-color)}
   .isc2-domain-picker select{grid-column:1/-1;width:100%;min-width:0;min-height:44px;font-weight:600}
+  .isc2-domain-picker select:focus-visible{outline:2px solid var(--course-domain-color);outline-offset:2px}
 }
 @media (max-width:620px){ .g2,.g3,.g4{grid-template-columns:1fr} h1{font-size:24px} input[type=search]{min-width:0} .course-progress-row{align-items:flex-start;flex-direction:column;gap:4px} .course-progress-row .isc2-progress{width:100%} .study-actions{position:static} }
 @media print{
@@ -5109,12 +5140,7 @@ function isc2Course(el,requestedDomain){
       <p class="small"><b>Community resource:</b> <a href="https://olevy-security.github.io/isc2-ai-security-study-guide/" target="_blank" rel="noopener noreferrer">unofficial guide with lessons for 197 objectives</a>. Its author says it was AI-assisted and not fully human-reviewed; verify claims against primary sources.</p>
     </div></details>
   </div>
-  <div class="mod-wrap isc2-course" style="margin-top:16px">
-    <div class="isc2-domain-picker no-print">
-      <label for="isc2DomainSelect">Go to exam domain</label>
-      <span class="domain-position" aria-live="polite">Domain ${idx+1} of ${ISC2_STUDY_GUIDE.length}</span>
-      <select id="isc2DomainSelect">${ISC2_DOMAINS_EN.map((d,i)=>`<option value="${i+1}" ${i===idx?"selected":""}>${i+1}. ${esc(d.title.replace(/^Domain \d+ · /,""))} · ${ISC2_STUDY_GUIDE[i].weight}% exam weight</option>`).join("")}</select>
-    </div>
+  <div class="mod-wrap isc2-course" data-domain="${idx+1}" style="margin-top:16px">
     <nav class="mod-list" aria-label="ISC2 exam domains">${ISC2_DOMAINS_EN.map((d,i)=>{
       const topics=allTopics.filter(topic=>topic.id.startsWith(`${i+1}.`));
       const count=topics.reduce((sum,topic)=>sum+topic.objectives.length,0);
@@ -5126,6 +5152,11 @@ function isc2Course(el,requestedDomain){
         <p class="lead" style="font-size:16px">Domain ${idx+1} of ${ISC2_STUDY_GUIDE.length} · ${domainObjectiveCount} detailed objectives across ${currentTopics.length} subtopics.</p>
         <p class="small"><strong>Domain progress:</strong> <span id="domainObjectiveProgress" aria-live="polite">${domainStudied} of ${domainObjectiveCount} objectives studied</span></p>
         <progress id="domainProgressBar" class="isc2-progress" max="${domainObjectiveCount}" value="${domainStudied}" aria-label="Current domain objectives studied"></progress>
+      </div>
+      <div class="isc2-domain-picker no-print">
+        <label for="isc2DomainSelect">Go to exam domain</label>
+        <span class="domain-position" aria-live="polite">Domain ${idx+1} of ${ISC2_STUDY_GUIDE.length}</span>
+        <select id="isc2DomainSelect">${ISC2_DOMAINS_EN.map((d,i)=>`<option value="${i+1}" ${i===idx?"selected":""}>${i+1}. ${esc(d.title.replace(/^Domain \d+ · /,""))} · ${ISC2_STUDY_GUIDE[i].weight}% exam weight</option>`).join("")}</select>
       </div>
       <section class="card study-guide-card">
         <div class="row"><div><h3>Domain learning guide</h3><p class="small muted">${domainLessons.length} focused lessons, one for each official subtopic. Each includes key concepts and an applied scenario.</p></div><span class="spacer"></span><button class="btn no-print" id="expandLessons">Open lessons</button><button class="btn no-print" id="collapseLessons">Close lessons</button></div>
