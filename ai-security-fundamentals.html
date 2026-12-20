@@ -40,7 +40,13 @@ button{font:inherit;color:inherit}
 .nav button:hover{background:var(--card2);color:var(--text)}
 .nav button.on{background:var(--card2);color:var(--text);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
 .nav button:focus-visible{outline:2px solid var(--accent)}
-.nav .ico{width:20px;text-align:center;flex:none}
+.nav .ico{width:20px;height:20px;display:grid;place-items:center;flex:none;color:var(--faint)}
+.nav button.on .ico,.nav button:hover .ico{color:var(--accent)}
+.ico svg{width:18px;height:18px}
+.theme-icons{display:inline-flex;vertical-align:-4px;gap:3px}
+.theme-icons span,.theme-icons svg{width:16px;height:16px}
+.module-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:11px;background:var(--card2);color:var(--accent)}
+.module-icon svg{width:21px;height:21px}
 .side-foot{margin-top:18px;padding:12px 10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .mini-prog{height:6px;background:var(--card2);border-radius:6px;overflow:hidden}
 .mini-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--good));width:0}
@@ -259,32 +265,32 @@ main.wide{max-width:none;padding:14px 18px 20px}
   <aside class="side" id="side">
     <div class="brand"><div class="logo">AI</div><div><b>AI Security Fundamentals</b><small>AAISM · AAIR · AAIA · AAIG · AIGP · ISC2 · SecAI+</small></div></div>
     <nav class="nav" id="nav" aria-label="Main">
-      <button data-view="home"><span class="ico">⌂</span>Dashboard</button>
+      <button data-view="home"><span class="ico" data-icon="home"></span>Dashboard</button>
       <div class="grp">Learn</div>
-      <button data-view="modules"><span class="ico">📘</span>Learning modules</button>
-      <button data-view="agentic"><span class="ico">🤖</span>OWASP Agentic Top 10</button>
-      <button data-view="llm"><span class="ico">💬</span>OWASP LLM Top 10</button>
-      <button data-view="threats"><span class="ico">🛡</span>Threats &amp; controls</button>
-      <button data-view="atlas"><span class="ico">🎯</span>MITRE ATLAS matrix</button>
-      <button data-view="frameworks"><span class="ico">⚖</span>Framework library</button>
-      <button data-view="crosswalk"><span class="ico">⇄</span>Cert crosswalk</button>
-      <button data-view="cases"><span class="ico">📰</span>Case studies</button>
-      <button data-view="diagrams"><span class="ico">🗺</span>Architecture diagrams</button>
-      <button data-view="tools"><span class="ico">🧭</span>Interactive tools</button>
-      <button data-view="builder"><span class="ico">🧩</span>Data flow builder</button>
+      <button data-view="modules"><span class="ico" data-icon="book"></span>Learning modules</button>
+      <button data-view="agentic"><span class="ico" data-icon="bot"></span>OWASP Agentic Top 10</button>
+      <button data-view="llm"><span class="ico" data-icon="message"></span>OWASP LLM Top 10</button>
+      <button data-view="threats"><span class="ico" data-icon="shield"></span>Threats &amp; controls</button>
+      <button data-view="atlas"><span class="ico" data-icon="target"></span>MITRE ATLAS matrix</button>
+      <button data-view="frameworks"><span class="ico" data-icon="scale"></span>Framework library</button>
+      <button data-view="crosswalk"><span class="ico" data-icon="arrows"></span>Cert crosswalk</button>
+      <button data-view="cases"><span class="ico" data-icon="newspaper"></span>Case studies</button>
+      <button data-view="diagrams"><span class="ico" data-icon="network"></span>Architecture diagrams</button>
+      <button data-view="tools"><span class="ico" data-icon="compass"></span>Interactive tools</button>
+      <button data-view="builder"><span class="ico" data-icon="workflow"></span>Data flow builder</button>
       <div class="grp">Practice</div>
-      <button data-view="flash"><span class="ico">🃏</span>Flashcards</button>
-      <button data-view="quiz"><span class="ico">✎</span>Practice quiz &amp; mock exams</button>
-      <button data-view="drills"><span class="ico">🎯</span>Scenario drills</button>
-      <button data-view="study"><span class="ico">🗓</span>Study plans &amp; cheat sheets</button>
-      <button data-view="glossary"><span class="ico">🔎</span>Glossary</button>
+      <button data-view="flash"><span class="ico" data-icon="layers"></span>Flashcards</button>
+      <button data-view="quiz"><span class="ico" data-icon="clipboard"></span>Practice quiz &amp; mock exams</button>
+      <button data-view="drills"><span class="ico" data-icon="crosshair"></span>Scenario drills</button>
+      <button data-view="study"><span class="ico" data-icon="calendar"></span>Study plans &amp; cheat sheets</button>
+      <button data-view="glossary"><span class="ico" data-icon="search"></span>Glossary</button>
       <div class="grp">More</div>
-      <button data-view="about"><span class="ico">ℹ</span>About &amp; sources</button>
+      <button data-view="about"><span class="ico" data-icon="info"></span>About &amp; sources</button>
     </nav>
     <div class="side-foot no-print">
       <div class="small muted">Modules completed <span id="sideProgTxt">0/0</span></div>
       <div class="mini-prog"><i id="sideProg"></i></div>
-      <div class="row"><button class="btn" id="themeBtn" style="flex:1">☀ / ☾ Switch theme</button></div>
+      <div class="row"><button class="btn" id="themeBtn" style="flex:1"><span class="theme-icons" aria-hidden="true"><span data-icon="sun"></span><span data-icon="moon"></span></span> Switch theme</button></div>
     </div>
   </aside>
   <main id="main" tabindex="-1"></main>
@@ -881,7 +887,7 @@ const CERTS = {
    Each: id, title, icon, certs[], summary, sections[{h,html}], lens{cert:text}, takeaways[]
    ============================================================ */
 const MODULES = [
-{id:"foundations", icon:"🧠", title:"AI foundations for security professionals",
+{id:"foundations", icon:"brain", title:"AI foundations for security professionals",
  certs:["AAISM","AAIR","AAIA","AIGP"],
  summary:"What AI is, how it is built, and which of its traits make it different to secure and govern than ordinary software.",
  sections:[
@@ -922,7 +928,7 @@ const MODULES = [
  lens:{AAISM:"Know AI types well enough to pick controls (Domain 3B, 3A).",AAIR:"Domain 1A: AI models, frameworks, strategies and use cases.",AAIA:"Domain 1A: AI models, considerations and requirements.",AIGP:"Domain I.A: definitions, types and characteristics that require governance."},
  takeaways:["Data is part of the attack surface.","Opacity, autonomy, data dependency and probabilistic outputs justify AI-specific governance.","Know who is provider versus deployer before deciding who owns an obligation."]},
 
-{id:"governance", icon:"🏛", title:"AI governance and program management",
+{id:"governance", icon:"building", title:"AI governance and program management",
  certs:["AAISM","AAIR","AAIA","AIGP"],
  summary:"How an organization sets direction for AI: charter, roles, policies, inventory, intake, training and metrics.",
  sections:[
@@ -952,7 +958,7 @@ const MODULES = [
  lens:{AAISM:"Domain 1B and 1D: strategy, policy and program management. Program metrics and resourcing.",AAIR:"Domain 1B–1D: alignment, ownership, oversight, policies and training.",AAIA:"Domain 1B: you audit whether governance exists and works, including the inventory and ownership.",AIGP:"Domain I.B and I.C: roles, cross-functional collaboration, training, life-cycle policies."},
  takeaways:["The AI inventory is the foundation of every other control.","Ownership must be named for every AI system and every AI risk.","Integrate AI into existing programs first; avoid a parallel bureaucracy."]},
 
-{id:"trust", icon:"⚖", title:"Responsible and trustworthy AI",
+{id:"trust", icon:"scale", title:"Responsible and trustworthy AI",
  certs:["AAISM","AAIR","AAIA","AIGP"],
  summary:"Principles of trustworthy AI, types of bias, fairness, explainability and human oversight.",
  sections:[
@@ -996,7 +1002,7 @@ const MODULES = [
  lens:{AAISM:"Domain 3D: privacy, ethical, trust and safety controls.",AAIR:"Domain 1F: trustworthiness, ethics and ESG; task 23 on human oversight.",AAIA:"Domain 1E and 2D: ethics and supervision of outputs, impacts and decisions.",AIGP:"Domain I.A: responsible AI principles; III.A design ethics."},
  takeaways:["Valid and reliable is the base characteristic.","Fairness metrics can conflict, so document the chosen definition.","Human oversight needs authority, competence and time, or it becomes rubber-stamping."]},
 
-{id:"risk", icon:"📊", title:"AI risk management",
+{id:"risk", icon:"chart", title:"AI risk management",
  certs:["AAIR","AAISM","AAIA","AIGP"],
  summary:"Identify, assess, treat, monitor and report AI risk inside enterprise risk management.",
  sections:[
@@ -1040,7 +1046,7 @@ const MODULES = [
  lens:{AAISM:"Domain 2A: assessment, thresholds and treatment.",AAIR:"Core of Domains 1 and 3 (79% of the exam). Integrate into ERM; owner accepts residual risk.",AAIA:"Domain 1C: audit whether AI risk management is designed and operating effectively.",AIGP:"III.A: harm matrices, mitigation hierarchy, impact assessments."},
  takeaways:["Business owners own risk; security advises.","Residual risk must sit within tolerance or be formally accepted.","Run impact assessments early and re-run on change."]},
 
-{id:"threats", icon:"🎯", title:"The AI threat landscape (adversarial ML)",
+{id:"threats", icon:"target", title:"The AI threat landscape (adversarial ML)",
  certs:["AAISM","AAIR","AAIA","AIGP"],
  summary:"How attackers target data, models and AI applications across the life cycle, using NIST AI 100-2 and MITRE ATLAS.",
  sections:[
@@ -1065,7 +1071,7 @@ const MODULES = [
  lens:{AAISM:"Domain 2B: AI threat and vulnerability management.",AAIR:"Domain 3A: risk scenarios from threats, vulnerabilities and attacks.",AAIA:"Domain 2F: threats and vulnerabilities specific to AI.",AIGP:"III.C: red teaming, threat modelling and security testing."},
  takeaways:["PredAI classes: evasion, poisoning, privacy. GenAI adds misuse and prompt injection.","ATLAS is ATT&CK for AI: 16 tactics in release 2026.11.","Untrusted content meeting instructions is the key trust boundary."]},
 
-{id:"genai", icon:"💬", title:"Generative AI and LLM application security",
+{id:"genai", icon:"message", title:"Generative AI and LLM application security",
  certs:["AAISM","AAIA","AIGP","OWASP"],
  summary:"Prompt injection, data leakage, RAG and output handling: the controls that keep LLM apps safe.",
  sections:[
@@ -1094,7 +1100,7 @@ const MODULES = [
  lens:{AAISM:"Domain 3A and 3E: architecture and monitoring for GenAI.",AAIA:"Domain 2E and 2F: testing techniques and AI-specific vulnerabilities.",AIGP:"IV.A: adaptation methods such as fine-tuning and RAG; deployment risks.",OWASP:"See the OWASP LLM Top 10 view (2026 and 2025 editions)."},
  takeaways:["The model cannot separate instructions from data.","Treat all model output as untrusted input to the next system.","RAG must respect the end user's permissions."]},
 
-{id:"agentic", icon:"🤖", title:"Agentic AI security",
+{id:"agentic", icon:"bot", title:"Agentic AI security",
  certs:["AAISM","AAIR","AIGP","OWASP"],
  summary:"Agents plan and act through tools, memory and other agents. Their main risk is too much autonomy and privilege.",
  sections:[
@@ -1115,7 +1121,7 @@ const MODULES = [
  lens:{AAISM:"Domain 3A and 3E: architecture, identity and monitoring for autonomous systems.",AAIR:"Domain 3A and 3C: scenarios and controls; task 23 on human oversight at decision points.",AIGP:"IV.A: agentic architectures as a deployment choice; IV.C deactivation controls.",OWASP:"Top 10 for Agentic Applications (2026), ASI01–ASI10."},
  takeaways:["Least agency: limit autonomy, tools, permissions and lifetime.","Authorize outside the model's reasoning.","Every agent needs an owner and a kill switch."]},
 
-{id:"architecture", icon:"🏗", title:"AI security architecture and controls",
+{id:"architecture", icon:"network", title:"AI security architecture and controls",
  certs:["AAISM","AAIA"],
  summary:"Defense in depth for AI platforms: from data pipelines and model registries to inference gateways and monitoring.",
  sections:[
@@ -1140,7 +1146,7 @@ const MODULES = [
  lens:{AAISM:"Domain 3A and 3E (part of the 38% domain).",AAIA:"Domain 2: evaluate controls over development, change, access and monitoring."},
  takeaways:["Sign and verify model artefacts; avoid unsafe formats.","Segregate duties between training and release approval.","Feed AI telemetry into the SOC."]},
 
-{id:"data", icon:"🗄", title:"Data governance and privacy for AI",
+{id:"data", icon:"database", title:"Data governance and privacy for AI",
  certs:["AAISM","AAIR","AAIA","AIGP"],
  summary:"Lawful, high-quality, well-documented data, plus privacy-enhancing technologies and data subject rights.",
  sections:[
@@ -1171,7 +1177,7 @@ const MODULES = [
  lens:{AAISM:"Domain 1C and 3C: AI asset and data life-cycle management; data controls.",AAIR:"Domain 2D: data and asset management.",AAIA:"Domain 1D and 2A: privacy and data governance programs; AI-specific data management.",AIGP:"II.A and III.B: privacy law applied to AI; data for training and testing."},
  takeaways:["Purpose limitation constrains training on data collected for another reason.","Pseudonymized data is still personal data.","Differential privacy defends against membership inference."]},
 
-{id:"lifecycle", icon:"🔁", title:"Life cycle: build, test, release, monitor, retire",
+{id:"lifecycle", icon:"repeat", title:"Life cycle: build, test, release, monitor, retire",
  certs:["AAISM","AAIR","AAIA","AIGP"],
  summary:"Controls at each stage, from model selection to decommissioning, including validation, red teaming, drift and change management.",
  sections:[
@@ -1197,7 +1203,7 @@ const MODULES = [
  lens:{AAISM:"Domain 3B: model selection, training and validation.",AAIR:"Domain 2 (21%): design through decommissioning.",AAIA:"Domain 2B, 2C, 2E: development methodology, change management, testing.",AIGP:"Domain III: design, data, release, monitoring and maintenance."},
  takeaways:["Validation should be independent for high-risk models.","Vendor model updates are changes you must manage.","Decommissioning includes revoking credentials and handling data and weights."]},
 
-{id:"supply", icon:"🔗", title:"Third-party and AI supply chain risk",
+{id:"supply", icon:"link", title:"Third-party and AI supply chain risk",
  certs:["AAISM","AAIR","AAIA","AIGP"],
  summary:"Most organizations buy AI. Manage vendors, foundation models, open-source components and contracts.",
  sections:[
@@ -1228,7 +1234,7 @@ const MODULES = [
  lens:{AAISM:"Domain 2C: AI vendor and supply chain management.",AAIR:"Domain 3E and task 17: contracts, data use and IP.",AAIA:"Task statements on vendor and supply chain programs.",AIGP:"I.C third-party policies; IV.B vendor and licensing agreements."},
  takeaways:["Accountability stays with the deployer.","Contracts must address training on your data and model change notice.","Verify open-source models and avoid unsafe file formats."]},
 
-{id:"incident", icon:"🚨", title:"AI incident response and resilience",
+{id:"incident", icon:"alert", title:"AI incident response and resilience",
  certs:["AAISM","AAIR","AAIA","AIGP"],
  summary:"Prepare, detect, contain and recover from AI incidents; build AI into BIA, BCP and DRP.",
  sections:[
@@ -1250,7 +1256,7 @@ const MODULES = [
  lens:{AAISM:"Domain 1E: business continuity and incident response.",AAIR:"Domain 3F: incident response, BIA, BCP and DRP.",AAIA:"Domain 2G: incident response management specific to AI.",AIGP:"III.C and IV.C: manage and document incidents; deactivation controls."},
  takeaways:["Preserve prompts, model versions and logs as evidence.","Have a fallback process and a kill switch.","Include AI vendors in the BIA."]},
 
-{id:"audit", icon:"🔍", title:"Auditing AI systems",
+{id:"audit", icon:"search", title:"Auditing AI systems",
  certs:["AAIA"],
  summary:"Plan, test, gather evidence and report on AI, and use AI responsibly in audit work.",
  sections:[
@@ -1271,7 +1277,7 @@ const MODULES = [
  lens:{AAIA:"Domain 3 (21%), plus testing in Domain 2E. Independence and evidence quality drive many answers."},
  takeaways:["Statistical samples can be projected; judgmental samples cannot.","Validate data integrity before analytics.","Auditors recommend; management owns remediation."]},
 
-{id:"secops", icon:"🛰", title:"AI-enabled defense and AI-enabled attacks",
+{id:"secops", icon:"radar", title:"AI-enabled defense and AI-enabled attacks",
  certs:["AAISM","AAIR","AAIA"],
  summary:"Using AI to strengthen security operations, and defending against attackers who use AI. This matches the Defend and Thwart focus areas of the NIST Cyber AI Profile.",
  sections:[
@@ -1299,7 +1305,7 @@ const MODULES = [
  lens:{AAISM:"Task statements on AI security tools and on using AI to enhance the security program; Domain 1D metrics.",AAIR:"Task 20: use AI to support risk management; task 12: metrics and reporting.",AAIA:"Assess risks of using AI in audit and security functions; KPI/KRI monitoring."},
  takeaways:["Security AI is still an AI system that needs governance.","Deepfake fraud is beaten by process controls such as call-backs and dual approval.","Report AI security metrics against risk appetite."]},
 
-{id:"law", icon:"📜", title:"Laws, standards and frameworks",
+{id:"law", icon:"scroll", title:"Laws, standards and frameworks",
  certs:["AIGP","AAISM","AAIR","AAIA"],
  summary:"EU AI Act, existing laws that already apply to AI, and the main voluntary frameworks and ISO standards.",
  sections:[
@@ -1314,7 +1320,7 @@ const MODULES = [
  lens:{AIGP:"Domain II (19–23 questions).",AAISM:"Domain 1A: frameworks and regulatory requirements.",AAIR:"Domain 1E: regulatory compliance and legal considerations.",AAIA:"Domain 1E: leading practices, regulations and standards."},
  takeaways:["Existing law applies to AI before any AI-specific law.","Know EU AI Act risk tiers and roles.","NIST AI RMF: Govern, Map, Measure, Manage."]},
 
-{id:"deploy", icon:"🚀", title:"Governing AI deployment and use",
+{id:"deploy", icon:"rocket", title:"Governing AI deployment and use",
  certs:["AIGP","AAISM","AAIR"],
  summary:"Deciding whether and how to deploy AI, assessing it, and governing it in use.",
  sections:[
@@ -4324,7 +4330,71 @@ const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const CERT_KEYS = ["AAISM","AAIR","AAIA","AAIG","AIGP","ISC2AI","SECAI"];
 const TAG_LABEL={ISC2AI:"ISC2 AI",SECAI:"SecAI+"};
 const tag = c=>`<span class="tag t-${c}">${TAG_LABEL[c]||c}</span>`;
+const ICONS={
+  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+  bot:'<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6M2 12h2m16 0h2"/>',
+  message:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>',
+  shield:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',
+  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  scale:'<path d="m16 16 3-8 3 8a5 5 0 0 1-6 0ZM2 16l3-8 3 8a5 5 0 0 1-6 0Z"/><path d="M7 21h10M12 3v18M3 7h2c2.5 0 4-1 7-3 3 2 4.5 3 7 3h2"/>',
+  arrows:'<path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/>',
+  newspaper:'<path d="M4 4h16v16H4z"/><path d="M4 8h16M8 4v4m-1 4h4m-4 4h4m3-8h4m-4 4h4m-4 4h4"/>',
+  network:'<rect x="9" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M12 9v3m-6 3v-3h12v3"/>',
+  compass:'<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+  workflow:'<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a3 3 0 0 1 3 3v6m-7 0H6v-6"/>',
+  layers:'<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
+  clipboard:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4.5h6a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2ZM9 12h6m-6 4h6"/>',
+  crosshair:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+  moon:'<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>',
+  brain:'<path d="M12 18V5a3 3 0 0 0-5.8-1 4 4 0 0 0-2.1 6.7A4 4 0 0 0 7 18h5Zm0-13a3 3 0 0 1 5.8-1 4 4 0 0 1 2.1 6.7A4 4 0 0 1 17 18h-5"/>',
+  building:'<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01"/>',
+  chart:'<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/>',
+  database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>',
+  repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>',
+  alert:'<path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/>',
+  radar:'<path d="M12 12 19 5"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/><path d="M6.7 15a6 6 0 1 1 10.6 0"/><circle cx="12" cy="12" r="1"/>',
+  scroll:'<path d="M8 21h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H8a4 4 0 0 0-4 4v12a2 2 0 0 0 2 2h2Zm0 0V7a4 4 0 0 0-4-4"/><path d="M12 7h6m-6 4h6m-6 4h4"/>',
+  rocket:'<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c1.3-1.5 1.3-3.5-.2-5s-3.5-1.5-4.8 0Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.5C14.3 4 19 3 21 3c0 2-1 6.7-5.5 10A22 22 0 0 1 12 15Z"/><path d="M9 12H5s.5-3 3-4m4 7v4s3-.5 4-3"/>'
+};
+const icon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||ICONS.info}</svg>`;
 const shuffle = a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+document.querySelectorAll("[data-icon]").forEach(el=>{el.innerHTML=icon(el.dataset.icon);el.removeAttribute("data-icon");});
+const QUIZ_WRONG_FEEDBACK={
+  "Several AI agents share one service account":[
+    null,
+    "Rotation shortens the time a stolen password remains useful, but agents still share broad access and actions cannot be attributed reliably.",
+    "Credentials in prompts can be exposed in model context or logs; a prompt is not a secrets vault.",
+    "Serializing agents reduces concurrency, not the account's excessive permissions or weak attribution."
+  ],
+  "A team builds a RAG assistant over internal documents":[
+    null,
+    "Consistent file formats help processing, but do not stop retrieval from revealing a document to an unauthorized user.",
+    "Indexing every document without carrying its access policy can turn the assistant into a path around existing permissions.",
+    "Shorter documents may save tokens, but do not enforce who is allowed to see their contents."
+  ],
+  "A finance clerk receives a video call from what appears to be the CFO":[
+    null,
+    "A convincing deepfake can pass a visual check, so seeing the caller does not independently verify identity.",
+    "A legitimate platform account can be compromised or impersonated; verify through a separate trusted channel.",
+    "A smaller transfer can still be fraudulent. Payment limits reduce impact but do not validate the request."
+  ],
+  "A model's accuracy drops sharply after an automated retraining job":[
+    null,
+    "Model inversion attempts to infer training information from outputs; it does not explain suspicious training data changing model behavior.",
+    "Prompt injection manipulates instructions at inference time, not the integrity of a retraining dataset.",
+    "Model extraction copies model behavior through queries; it does not explain a poisoned training set."
+  ]
+};
+function wrongAnswerFeedback(q,optionIndex){
+  const key=Object.keys(QUIZ_WRONG_FEEDBACK).find(prefix=>q.q.startsWith(prefix));
+  return key?QUIZ_WRONG_FEEDBACK[key][optionIndex]||"": "";
+}
 
 /* ---------- persistent state ---------- */
 const KEY="aisec-fundamentals-v1";
@@ -5184,7 +5254,7 @@ function modules(el,args){
     <nav class="mod-list" aria-label="${certName?`${certName} study path`:"Learning modules"}">${path.map((step,i)=>`<button data-id="${step.module.id}" class="${step.module.id===m.id?"on":""}"><span class="chk">${S.done[step.module.id]?"✓":(i+1)+"."}</span><span>${step.module.title}${step.domain?`<small class="muted" style="display:block">${pathLabel(step)}</small>`:""}</span></button>`).join("")}</nav>
     <article class="mod-body">
       <div class="card">
-        <div class="row"><span style="font-size:28px">${m.icon}</span><h2 style="margin:0">${m.title}</h2></div>
+        <div class="row"><span class="module-icon" aria-hidden="true">${icon(m.icon)}</span><h2 style="margin:0">${m.title}</h2></div>
         <div style="margin:8px 0">${(cert?[cert]:m.certs).map(tag).join("")}</div>
         <p class="lead" style="font-size:16px">${m.summary}</p>
       </div>
@@ -5464,7 +5534,7 @@ const QZ={preset:null,run:null};
 const TOPIC_NAMES=Object.fromEntries(MODULES.map(m=>[m.id,m.title]));
 function quiz(el){
   if(QZ.run&&!QZ.run.finished){ if(QZ.run.mock&&Date.now()>=QZ.run.mock.end) return finishQuiz(el,true); return quizQuestion(el); }
-  const p=QZ.preset||{}; QZ.preset=null;
+  const p=QZ.preset||{}, selectedCert=p.cert!==undefined?p.cert:S.certPath; QZ.preset=null;
   el.innerHTML=`
   <h1>Practice quiz and mock exams</h1>
   <p class="lead">${QUIZ.length} original scenario questions in the style of ISACA and IAPP exams. Options are shuffled each time.</p>
@@ -5473,7 +5543,7 @@ function quiz(el){
     <h2 style="margin-top:0">Mock exam</h2>
     <p class="small">Questions are drawn in proportion to the cert's domain weights and timed at the real exam's pace. Answers are revealed at the end, with a score per domain.</p>
     <div class="grid g2">
-      <label>Certification<br><select id="mc" style="width:100%">${CERT_KEYS.map(k=>`<option value="${k}" ${p.cert===k?"selected":""}>${CERTS[k].name}</option>`).join("")}</select></label>
+      <label>Certification<br><select id="mc" style="width:100%">${CERT_KEYS.map(k=>`<option value="${k}" ${selectedCert===k?"selected":""}>${CERTS[k].name}</option>`).join("")}</select></label>
       <label>Length<br><select id="ms" style="width:100%"><option value="1">Full length (as many as the bank allows)</option><option value="0.5" selected>Half length</option><option value="q30">Quick: 30 questions</option></select></label>
     </div>
     <p class="small muted" id="mavail"></p>
@@ -5482,7 +5552,7 @@ function quiz(el){
   <h2>Custom practice quiz</h2>
   <div class="card">
     <div class="grid g2">
-      <label>Certification focus<br><select id="qc" style="width:100%"><option value="">All</option>${[...CERT_KEYS,"OWASP"].map(k=>`<option value="${k}" ${p.cert===k?"selected":""}>${TAG_LABEL[k]||k}</option>`).join("")}</select></label>
+      <label>Certification focus<br><select id="qc" style="width:100%"><option value="">All</option>${[...CERT_KEYS,"OWASP"].map(k=>`<option value="${k}" ${selectedCert===k?"selected":""}>${TAG_LABEL[k]||k}</option>`).join("")}</select></label>
       <label>Topic<br><select id="qt" style="width:100%"><option value="">All topics</option>${MODULES.filter(m=>QUIZ.some(q=>q.t===m.id)).map(m=>`<option value="${m.id}" ${p.topic===m.id?"selected":""}>${m.title}</option>`).join("")}</select></label>
       <label>Number of questions<br><select id="qn" style="width:100%"><option>10</option><option selected>20</option><option>40</option><option value="999">All available</option></select></label>
       <label>Mode<br><select id="qm" style="width:100%"><option value="practice">Practice: rate confidence before feedback</option><option value="exam">Exam: answers revealed at the end</option></select></label>
@@ -5504,14 +5574,14 @@ function quiz(el){
   ["mc","ms"].forEach(id=>$("#"+id).onchange=mupd); mupd();
   $("#mstart").onclick=()=>{
     const p=mockPlan(), qs=p.m.qs.map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))}));
-    QZ.run={qs,i:0,ans:Array(qs.length).fill(null),mode:"exam",focus:`Mock exam · ${CERTS[p.cert].name}`,finished:false,mock:{cert:p.cert,end:Date.now()+p.mins*60000,mins:p.mins}};
+    QZ.run={qs,i:0,ans:Array(qs.length).fill(null),mode:"exam",focus:`Mock exam · ${CERTS[p.cert].name}`,cert:p.cert,finished:false,mock:{cert:p.cert,end:Date.now()+p.mins*60000,mins:p.mins}};
     startTimer(); route();
   };
   $("#qstart").onclick=()=>{
     const n=+$("#qn").value, qs=shuffle(pool()).slice(0,n).map(q=>{const order=shuffle(q.o.map((_,i)=>i));return {...q,order};});
     const focus=[$("#qc").value||"All certs",$("#qt").value?TOPIC_NAMES[$("#qt").value]:"All topics"].join(" · ");
     const mode=$("#qm").value;
-    QZ.run={qs,i:0,ans:Array(qs.length).fill(null),confidence:mode==="practice"?Array(qs.length).fill(null):null,mode,focus,finished:false};
+    QZ.run={qs, i:0, ans:Array(qs.length).fill(null),confidence:mode==="practice"?Array(qs.length).fill(null):null,mode,focus,cert:$("#qc").value,finished:false};
     route();
   };
 }
@@ -5522,6 +5592,7 @@ function quizQuestion(el){
   const reveal=practice&&answered&&confidenceRated;
   const canContinue=R.mock||(answered&&(!practice||confidenceRated));
   const confidenceLabel=({low:"Low",medium:"Medium",high:"High"})[confidence[R.i]]||"";
+  const rationale=reveal&&R.ans[R.i]!==q.a?wrongAnswerFeedback(q,R.ans[R.i]):"";
   el.innerHTML=`
   <div class="row"><h1 style="margin:0">Question ${R.i+1} of ${R.qs.length}</h1><span class="spacer"></span>${R.mock?`<span class="pill-stage" id="qtimer" aria-live="off" style="font-variant-numeric:tabular-nums"></span><span class="small muted">${R.ans.filter(a=>a!==null).length} answered</span>`:""}<button class="btn no-print" id="qquit">${R.mock?"Submit exam":"End quiz"}</button></div>
   <div class="progress" style="margin:12px 0 18px"><i style="width:${100*(R.i)/R.qs.length}%"></i></div>
@@ -5533,7 +5604,7 @@ function quizQuestion(el){
       if(reveal){ if(oi===q.a)cls+=" right"; else if(R.ans[R.i]===oi)cls+=" wrong"; }
       return `<button class="${cls}" data-oi="${oi}" ${reveal||practice&&answered?"disabled":""}><span class="lt">${"ABCD"[k]}</span>${esc(q.o[oi])}</button>`;}).join("")}</div>
     ${practice&&answered&&!confidenceRated?`<div class="callout tip small"><b class="h">Pause before feedback</b>Commit to your answer, then rate your confidence. Before selecting, identify the clue that decides the scenario and why the strongest alternative is weaker.<div class="row" role="group" aria-label="Rate your confidence"><button class="btn" type="button" data-confidence="low">Low · guessed</button><button class="btn" type="button" data-confidence="medium">Medium · partly sure</button><button class="btn" type="button" data-confidence="high">High · sure</button></div></div>`:""}
-    ${reveal?`<div class="callout ${R.ans[R.i]===q.a?"good":"red"}"><b class="h">${R.ans[R.i]===q.a?"Correct":"Not quite"} · ${confidenceLabel} confidence</b>${esc(q.e)}</div><p class="small"><b>Explain it to yourself:</b> State the scenario clue, the rule that determines the answer, and why the strongest alternative is weaker.</p>`:""}
+    ${reveal?`<div class="callout ${R.ans[R.i]===q.a?"good":"red"}"><b class="h">${R.ans[R.i]===q.a?"Correct":"Not quite"} · ${confidenceLabel} confidence</b>${esc(q.e)}</div>${rationale?`<div class="callout tip small"><b class="h">Why your selected option is weaker</b>${esc(rationale)}</div>`:""}<p class="small"><b>Explain it to yourself:</b> State the scenario clue, the rule that determines the answer, and why the strongest alternative is weaker.</p>`:""}
   </div>
   <div class="row">
     <button class="btn" id="qprev" ${R.i===0?"disabled":""}>← Back</button><span class="spacer"></span>
@@ -5575,6 +5646,8 @@ function finishQuiz(el,timeUp){
     <p class="small muted">Unanswered questions count as wrong, as on the real exam. ${timeUp?"<b>Time ran out</b>, so the exam was submitted automatically.":""}</p></div>`;}
   const byTopic={};
   answeredIdx.forEach(i=>{const t=R.qs[i].t;byTopic[t]=byTopic[t]||[0,0];byTopic[t][1]++;if(R.ans[i]===R.qs[i].a)byTopic[t][0]++;});
+  const weakestTopicEntry=Object.entries(byTopic).filter(([,[,n]])=>n>0).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]||b[1][1]-a[1][1])[0];
+  const weakestTopic=weakestTopicEntry?weakestTopicEntry[0]:"";
   const pct=total?Math.round(100*score/total):0;
   const confidence=R.confidence||[];
   const confidentMisses=R.qs.filter((q,i)=>R.ans[i]!==null&&R.ans[i]!==q.a&&confidence[i]==="high").length;
@@ -5591,17 +5664,19 @@ function finishQuiz(el,timeUp){
   ${domHtml}
   ${confidenceDebrief}
   <p class="small muted">${({AAISM:1,AAIR:1,AAIA:1}[R.mock&&R.mock.cert]?"ISACA scales scores from 200 to 800 with 450 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AIGP"?"IAPP scales AIGP scores from 100 to 500 with 300 to pass, which does not map to a fixed percentage.":R.mock&&R.mock.cert==="AAIG"?"ISACA has not yet published AAIG scoring.":R.mock&&R.mock.cert==="ISC2AI"?"ISC2 has not published scoring for the pilot exam.":R.mock&&R.mock.cert==="SECAI"?"CompTIA scales SecAI+ scores from 100 to 900 with 600 to pass, which does not map to a fixed percentage.":"Certification exams use scaled scores that do not map to a fixed percentage.")} Use 75% or more as a study target, not a pass prediction.</p>
-  <div class="row no-print"><button class="btn primary" id="qagain">New quiz</button><button class="btn" id="qwrong">Retry missed questions</button></div>
+  <div class="row no-print"><button class="btn primary" id="qagain">New quiz</button><button class="btn" id="qwrong">Retry missed questions</button><button class="btn" id="qweak" ${weakestTopic?"":"disabled"}>Practice weakest topic${weakestTopic?`: ${esc(TOPIC_NAMES[weakestTopic]||weakestTopic)}`:""}</button></div>
   <h2>Review</h2>
   ${R.qs.map((q,i)=>{const a=R.ans[i];const ok=a===q.a;return `<details ${a!==null&&!ok?"open":""}><summary>${a===null?"○":ok?"✅":"❌"} ${esc(q.q)}</summary><div class="inner">
     ${a!==null&&!ok?`<p class="small"><b>Your answer:</b> ${esc(q.o[a])}</p>`:""}
     ${R.mode==="practice"&&confidence[i]?`<p class="small"><b>Your confidence:</b> ${({low:"Low",medium:"Medium",high:"High"})[confidence[i]]}</p>`:""}
     <p class="small"><b>Correct answer:</b> ${esc(q.o[q.a])}</p>
+    ${a!==null&&!ok&&wrongAnswerFeedback(q,a)?`<div class="callout tip small"><b class="h">Why your selected option is weaker</b>${esc(wrongAnswerFeedback(q,a))}</div>`:""}
     <div class="callout small">${esc(q.e)}</div>${a!==null&&!ok?`<p class="small"><b>Reflect:</b> Which scenario clue did you miss? Write the rule that would make you choose differently next time.</p>`:""}</div></details>`;}).join("")}`;
   $("#qagain").onclick=()=>{QZ.run=null;route();};
   const missed=R.qs.filter((q,i)=>R.ans[i]!==q.a);
   $("#qwrong").disabled=!missed.length;
-  $("#qwrong").onclick=()=>{const mode=R.mock?"practice":R.mode;QZ.run={qs:shuffle(missed).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))})),i:0,ans:Array(missed.length).fill(null),confidence:mode==="practice"?Array(missed.length).fill(null):null,mode,focus:"Retry missed",finished:false};route();};
+  $("#qwrong").onclick=()=>{const mode=R.mock?"practice":R.mode;QZ.run={qs:shuffle(missed).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))})),i:0,ans:Array(missed.length).fill(null),confidence:mode==="practice"?Array(missed.length).fill(null):null,mode,focus:"Retry missed",cert:R.cert,finished:false};route();};
+  $("#qweak").onclick=()=>{if(!weakestTopic)return;QZ.run=null;QZ.preset={topic:weakestTopic,cert:R.mock?R.mock.cert:R.cert};route();};
 }
 
 /* ============================================================
