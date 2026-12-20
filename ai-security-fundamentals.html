@@ -4328,8 +4328,9 @@ const shuffle = a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Ma
 
 /* ---------- persistent state ---------- */
 const KEY="aisec-fundamentals-v1";
-let S = {done:{},known:{},quiz:[],theme:null,srs:{},register:[],drills:{}};
+let S = {done:{},known:{},quiz:[],theme:null,srs:{},register:[],drills:{},certPath:""};
 try{ Object.assign(S, JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){}
+if(!CERT_KEYS.includes(S.certPath)) S.certPath="";
 const save=()=>{ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} updateSide(); };
 
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),1800);}
@@ -4952,6 +4953,7 @@ const ISC2_STUDY_PATH=[
   {id:"lifecycle",domain:6}
 ];
 function isc2Course(el,requestedDomain){
+  if(S.certPath!=="ISC2AI"){S.certPath="ISC2AI";save();}
   const requested=Number(requestedDomain);
   const idx=Number.isInteger(requested)&&requested>=1&&requested<=ISC2_STUDY_GUIDE.length?requested-1:0;
   const domain=ISC2_STUDY_GUIDE[idx];
@@ -5107,6 +5109,8 @@ function isc2Course(el,requestedDomain){
   $("#domainStudySearch").addEventListener("input",applyDomainSearch);
   $("#courseCert").onchange=()=>{
     const selected=$("#courseCert").value;
+    S.certPath=selected;
+    save();
     if(selected==="ISC2AI"){location.hash=courseHref(1);return;}
     if(selected){const first=MODULES.find(m=>m.certs.includes(selected))||MODULES[0];location.hash=`#/modules/${selected}/${first.id}`;return;}
     location.hash="#/modules";
@@ -5152,8 +5156,10 @@ function isc2Course(el,requestedDomain){
 }
 function modules(el,args){
   if(args[0]==="ISC2AI"&&args[1]==="course")return isc2Course(el,args[2]);
-  const cert=CERT_KEYS.includes(args[0])?args[0]:"";
-  const requestedId=cert?args[1]:args[0];
+  const routeCert=CERT_KEYS.includes(args[0])?args[0]:"";
+  if(routeCert&&S.certPath!==routeCert){S.certPath=routeCert;save();}
+  const cert=routeCert||(CERT_KEYS.includes(S.certPath)?S.certPath:"");
+  const requestedId=routeCert?args[1]:args[0];
   const path=cert==="ISC2AI"
     ?ISC2_STUDY_PATH.map(step=>({module:MODULES.find(x=>x.id===step.id),domain:step.domain})).filter(step=>step.module)
     :MODULES.filter(x=>!cert||x.certs.includes(cert)).map(module=>({module,domain:null}));
@@ -5196,7 +5202,7 @@ function modules(el,args){
     </article>
   </div>`;
   const onBtn=$(".mod-list button.on",el); if(onBtn&&innerWidth<=980) onBtn.scrollIntoView({block:"nearest",inline:"start"});
-  $("#moduleCert").onchange=()=>{const selected=$("#moduleCert").value;if(selected==="ISC2AI"){location.hash="#/modules/ISC2AI/course/1";return;}const first=selected?MODULES.find(x=>x.certs.includes(selected)):MODULES[0];location.hash=selected?`#/modules/${selected}/${(first||MODULES[0]).id}`:"#/modules";};
+  $("#moduleCert").onchange=()=>{const selected=$("#moduleCert").value;S.certPath=selected;save();if(selected==="ISC2AI"){location.hash="#/modules/ISC2AI/course/1";return;}const first=selected?MODULES.find(x=>x.certs.includes(selected)):MODULES[0];location.hash=selected?`#/modules/${selected}/${(first||MODULES[0]).id}`:"#/modules";};
   $(".mod-list",el).addEventListener("click",e=>{const b=e.target.closest("button");if(b)location.hash=studyHref(b.dataset.id);});
   $("#prevM").onclick=()=>location.hash=studyHref(path[idx-1].module.id);
   $("#nextM").onclick=()=>location.hash=studyHref(path[idx+1].module.id);
@@ -5602,8 +5608,9 @@ function finishQuiz(el,timeUp){
    VIEW: ABOUT
    ============================================================ */
 function mergeProgress(d){
-  const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o), n={done:0,cards:0,quiz:0,reg:0,drills:0};
+  const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o), n={done:0,cards:0,quiz:0,reg:0,drills:0,prefs:0};
   const modIds=new Set(MODULES.map(m=>m.id)), terms=new Set(GLOSSARY.map(g=>g[0]));
+  if(Object.prototype.hasOwnProperty.call(d,"certPath")&&(d.certPath===""||CERT_KEYS.includes(d.certPath))&&d.certPath!==S.certPath){S.certPath=d.certPath;n.prefs++;}
   if(isObj(d.done)) for(const [k,v] of Object.entries(d.done)) if(modIds.has(k)&&v===true&&!S.done[k]){S.done[k]=true;n.done++;}
   S.srs=S.srs||{};
   if(isObj(d.srs)) for(const [k,v] of Object.entries(d.srs)){
@@ -5645,12 +5652,12 @@ function about(el){
   <div class="card"><h3>Note on "AAISA"</h3><p class="small">ISACA does not offer a certification named AAISA. This app covers <b>AAIA</b> (Advanced in AI Audit), alongside AAISM, AAIR and the new AAIG.</p></div>
   <div class="card"><h3>Status of the newest certifications</h3><p class="small"><b>ISACA AAIG</b> launches on 2 February 2027. ISACA has not yet published its exam content outline, question count or weights, so this app uses its three named practice areas with an even split for mock exams. <b>ISC2 AI Security</b> is in a pilot phase; its final name, price and launch will be announced after the pilot. Check both pages before you book. <b>CompTIA SecAI+</b> (CY0-001) has been live since 17 February 2026; CompTIA estimates it will retire about three years after launch.</p></div>
   <div class="card"><h3>Case study sources</h3><ul class="small">${CASES.map(c=>`<li><b>${esc(c.title)}</b> (${c.year}): ${srcLink(c.src,c.srcName)}</li>`).join("")}</ul></div>
-  <div class="card"><h3>Your data</h3><p class="small">Progress (completed modules, flashcard schedule, quiz and mock exam history, scenario drill scores, risk register, theme) is stored only in this browser's local storage. Nothing is sent anywhere. The app works offline.</p>
-  <p class="small">To move your progress to another browser or device, export it here and import the file there. Importing merges: modules and flashcards keep the most advanced state, and quiz history and register entries are combined.</p>
+  <div class="card"><h3>Your data</h3><p class="small">Progress (completed modules, flashcard schedule, quiz and mock exam history, scenario drill scores, risk register, theme and selected certification path) is stored only in this browser's local storage. Nothing is sent anywhere. The app works offline.</p>
+  <p class="small">To move your progress to another browser or device, export it here and import the file there. Importing merges: modules and flashcards keep the most advanced state, quiz history and register entries are combined, and the certification path is restored when the backup includes one.</p>
   <div class="row"><button class="btn primary" id="expBtn">⬇ Export progress</button><label class="btn" for="impFile" style="cursor:pointer">⬆ Import progress</label><input type="file" id="impFile" accept="application/json,.json" style="display:none"><span class="spacer"></span><button class="btn bad" id="resetAll">Reset all progress</button></div>
   <p class="small" id="impMsg" role="status"></p></div>
   <div class="card"><h3>Keyboard shortcuts</h3><ul class="small"><li>Flashcards: <span class="kbd">Space</span> flip, <span class="kbd">←</span>/<span class="kbd">→</span> move, <span class="kbd">K</span> know it, <span class="kbd">L</span> still learning</li><li>Quiz and mock exams: <span class="kbd">1</span>–<span class="kbd">4</span> answer, <span class="kbd">Enter</span> next</li></ul></div>`;
-  $("#resetAll").onclick=()=>{S={done:{},known:{},quiz:[],theme:S.theme,srs:{},register:[],drills:{}};save();toast("All progress reset");};
+  $("#resetAll").onclick=()=>{S={done:{},known:{},quiz:[],theme:S.theme,srs:{},register:[],drills:{},certPath:S.certPath};save();toast("All progress reset");};
   $("#expBtn").onclick=()=>{download(`ai-security-progress-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({app:"aisec-fundamentals",version:3,exported:new Date().toISOString(),data:S},null,1),"application/json");toast("Progress exported");};
   $("#impFile").onchange=e=>{
     const f=e.target.files[0]; if(!f)return; const msg=$("#impMsg");
@@ -5659,7 +5666,7 @@ function about(el){
     r.onload=()=>{ try{
       const j=JSON.parse(r.result), d=j&&j.app==="aisec-fundamentals"&&j.data;
       if(!d||typeof d!=="object") throw new Error("not an export from this app");
-      const n=mergeProgress(d); save(); msg.textContent=`Imported: ${n.done} modules, ${n.cards} flashcards, ${n.quiz} quiz results, ${n.drills} drill scores and ${n.reg} register entries merged.`; toast("Progress imported");
+      const n=mergeProgress(d); save(); msg.textContent=`Imported: ${n.done} modules, ${n.cards} flashcards, ${n.quiz} quiz results, ${n.drills} drill scores and ${n.reg} register entries merged${n.prefs?", certification path restored":""}.`; toast("Progress imported");
     }catch(err){ msg.textContent="Could not import this file ("+err.message+"). Nothing was changed."; }
       e.target.value=""; };
     r.readAsText(f);
